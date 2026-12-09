@@ -7,10 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Prima">
 <meta name="theme-color" content="#F7F3EC">
-<title>Prima – Pózovač & Kamera</title>
+<title>Prima – 3D Pózovač & Kamera</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 :root {
   --bg: #F7F3EC;
@@ -68,7 +69,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: transform 0.15s, opacity 0.15s;
 }
 .btn-primary:active { transform: scale(0.97); }
-.btn-primary:disabled { opacity: 0.35; pointer-events: none; }
 .btn-sec {
   background: var(--surface);
   color: var(--ink);
@@ -82,128 +82,42 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Header */
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px 10px;
+  padding: 14px 18px 8px;
 }
-.brand-logo { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: 0.02em; }
+.brand-logo { font-family: var(--serif); font-size: 26px; font-weight: 700; letter-spacing: 0.01em; }
 .icon-btn {
   width: 38px; height: 38px; border-radius: 50%;
   background: var(--surface); border: 1px solid var(--border);
   display: grid; place-items: center; font-size: 15px; font-weight: 600;
 }
 
-/* Onboarding Overlay */
-.ob-wrap {
-  position: fixed; inset: 0; z-index: 100;
-  background: var(--bg);
-  overflow-y: auto;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px));
+/* Search & Filters */
+.sec-pad { padding: 0 18px; }
+.search-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 10px 16px; margin-bottom: 12px;
 }
-.ob-inner { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; min-height: 100%; }
-.ob-prog { height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 14px; }
-.ob-prog-bar { height: 100%; background: var(--ink); transition: width 0.3s ease; }
-.ob-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.ob-title { font-size: 36px; line-height: 1.05; text-align: center; margin-bottom: 10px; }
-.ob-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
-
-/* Feel grid */
-.feel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-.feel-card {
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px;
-  padding: 20px 14px; text-align: center; transition: all 0.15s;
+.search-bar input {
+  border: none; outline: none; background: transparent; width: 100%;
+  font-family: inherit; font-size: 14px; color: var(--ink);
 }
-.feel-card.active { border-color: var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-.feel-emoji {
-  width: 52px; height: 52px; border-radius: 50%; background: var(--bg);
-  display: grid; place-items: center; font-size: 26px; margin: 0 auto 10px;
-}
-.feel-card b { display: block; font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
-.feel-card span { font-size: 12.5px; color: var(--muted); display: block; }
-
-/* Bubbles (Hardest part) */
-.bubbles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 26px; }
-.bubble {
-  width: 132px; height: 132px; border-radius: 50%;
-  background: var(--surface); border: 1.5px solid var(--border);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 12px; text-align: center; font-size: 13px; font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: all 0.15s;
-}
-.bubble span.em { font-size: 26px; margin-bottom: 6px; }
-.bubble.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-/* Moment carousel */
-.moment-track {
-  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 4px 12px 16px; scrollbar-width: none;
-}
-.moment-track::-webkit-scrollbar { display: none; }
-.moment-card {
-  flex: 0 0 82%; scroll-snap-align: center;
-  background: linear-gradient(160deg, #2D2622 0%, #57493E 55%, #B89B72 100%);
-  color: #fff; border-radius: 26px; padding: 20px; height: 310px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  position: relative; overflow: hidden; border: 3px solid transparent;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.moment-card.active { border-color: var(--gold); transform: scale(1.01); }
-.moment-pill {
-  align-self: flex-start; background: rgba(255,255,255,0.9); color: var(--ink);
-  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-}
-.moment-art { position: absolute; right: -10px; top: 20px; width: 170px; height: 240px; opacity: 0.35; pointer-events: none; }
-.moment-card h3 { font-family: var(--serif); font-size: 30px; margin: 0 0 4px; line-height: 1.05; }
-.moment-card p { margin: 0; font-size: 13.5px; opacity: 0.85; }
-
-/* Polaroids */
-.polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
-.polaroid {
-  background: var(--surface); padding: 10px 10px 16px; border-radius: 6px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1.5px solid var(--border);
-  text-align: center; position: relative; transition: transform 0.15s, border-color 0.15s;
-}
-.polaroid::before {
-  content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
-  width: 36px; height: 12px; background: rgba(214, 199, 173, 0.7); border-radius: 2px;
-}
-.polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
-.polaroid:nth-child(even) { transform: rotate(1.5deg); }
-.polaroid.active { border-color: var(--ink); transform: scale(1.03) rotate(0deg); }
-.pol-box {
-  aspect-ratio: 1/1; background: var(--surface-soft); border-radius: 4px;
-  display: grid; place-items: center; font-size: 38px; margin-bottom: 10px;
-}
-.polaroid b { font-family: var(--serif); font-style: italic; font-size: 18px; }
-
-/* Name input */
-.name-input {
-  width: 100%; border: none; border-bottom: 2px solid var(--gold);
-  background: transparent; font-family: var(--serif); font-size: 36px;
-  text-align: center; color: var(--ink); padding: 8px; margin: 16px 0 8px; outline: none;
-}
-
-/* Plan summary */
-.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
-.plan-tile {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px;
-}
-.plan-tile small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
-.plan-tile b { display: block; font-family: var(--serif); font-size: 20px; margin-top: 2px; }
-
-/* Main Tabs Content */
-.sec-pad { padding: 0 20px; }
 .hero-banner {
   background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-  padding: 16px; display: grid; grid-template-columns: 96px 1fr; gap: 14px;
-  align-items: center; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  padding: 14px; display: grid; grid-template-columns: 104px 1fr; gap: 14px;
+  align-items: center; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
 }
 .mannequin-box {
-  background: radial-gradient(circle at 50% 35%, #FAF7F2, #E6DEC8);
-  border-radius: 16px; aspect-ratio: 3/4; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #FDFBF7, #E5DEC9);
+  border-radius: 18px; aspect-ratio: 3/4; display: grid; place-items: center; overflow: hidden;
+  position: relative;
 }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+.mannequin-box img { width: 100%; height: 100%; object-fit: contain; }
+
+.chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  flex: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
   background: var(--surface); border: 1px solid var(--border); color: var(--ink);
 }
 .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -216,28 +130,35 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pose-card-btn { width: 100%; padding: 0; text-align: left; display: block; }
 .pose-art {
-  aspect-ratio: 4/5; background: radial-gradient(circle at 50% 30%, #FDFBF7, #E8E0D0);
-  display: grid; place-items: center; position: relative;
+  aspect-ratio: 4/5; background: radial-gradient(circle at 50% 30%, #FDFBF7, #E6DEC8);
+  display: grid; place-items: center; position: relative; overflow: hidden;
 }
-.pose-art svg { height: 86%; width: auto; }
+.pose-art img { width: 100%; height: 100%; object-fit: contain; }
 .pose-meta { padding: 10px 12px 12px; }
-.pose-meta h3 { font-size: 14.5px; font-weight: 700; margin: 0 0 3px; }
-.pose-meta span { font-size: 12px; color: var(--muted); }
+.pose-meta h3 { font-size: 14px; font-weight: 700; margin: 0 0 3px; line-height: 1.25; }
+.pose-meta span { font-size: 11.5px; color: var(--muted); }
 .fav-btn {
-  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(255,255,255,0.88); backdrop-filter: blur(4px);
-  display: grid; place-items: center; font-size: 16px; color: var(--muted);
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); backdrop-filter: blur(4px);
+  display: grid; place-items: center; font-size: 15px; color: var(--muted); z-index: 2;
 }
 .fav-btn.on { color: #E11D48; }
 
-/* Shaded 3D Mannequin SVG Styles */
-.mq-body { fill: url(#mqGrad); stroke: #C9BFA9; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.mq-joint { fill: #EFE9DD; stroke: #B8AD96; stroke-width: 1; }
-.mq-outline { fill: none; stroke: #FFFFFF; stroke-width: 2.2; stroke-dasharray: 4 3; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6)); }
-.mq-ghost { opacity: 0.72; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
+/* Tips Accordion Banner */
+.tips-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 14px 16px; margin-bottom: 14px;
+}
+.tips-card summary {
+  font-weight: 700; font-size: 14px; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tips-card summary::-webkit-details-marker { display: none; }
+.tips-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+.tips-list b { color: var(--ink); }
 
 /* Camera Studio View */
-.cam-shell { padding: 8px 14px 16px; }
+.cam-shell { padding: 6px 14px 16px; }
 .vf-wrap {
   position: relative; width: 100%; aspect-ratio: 3/4; max-height: 64vh;
   border-radius: 28px; overflow: hidden; background: #1C1917;
@@ -257,7 +178,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .vf-hud-top {
   position: absolute; top: 12px; left: 12px; right: 12px; z-index: 6;
-  background: rgba(28, 25, 23, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(28, 25, 23, 0.76); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   color: #fff; border-radius: 18px; padding: 10px 12px;
   border: 1px solid rgba(255,255,255,0.14);
 }
@@ -267,7 +188,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 700; font-size: 12px; display: grid; place-items: center; flex: none;
 }
 .hud-step-text { font-size: 13px; font-weight: 600; flex: 1; line-height: 1.25; }
-.hud-next { font-size: 12px; color: #E7E5E4; background: rgba(255,255,255,0.14); padding: 4px 9px; border-radius: 999px; }
+.hud-next { font-size: 12px; color: #E7E5E4; background: rgba(255,255,255,0.16); padding: 4px 9px; border-radius: 999px; }
 .hud-cam-tip {
   margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12);
   font-size: 11.5px; color: #D6D3D1; display: flex; align-items: center; gap: 6px;
@@ -281,22 +202,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 7px 13px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 .score-badge {
-  width: 56px; height: 56px; border-radius: 50%; background: rgba(28,25,23,0.75);
+  width: 54px; height: 54px; border-radius: 50%; background: rgba(28,25,23,0.78);
   backdrop-filter: blur(8px); display: grid; place-items: center; position: relative;
 }
 .score-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.score-badge b { color: #fff; font-size: 17px; position: relative; }
+.score-badge b { color: #fff; font-size: 16px; position: relative; }
 
-/* Draggable Guide Layer */
+/* Draggable 3D Sculpted Mannequin Guide Layer */
 .guide-layer {
   position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
   touch-action: none; cursor: grab;
 }
 .guide-box {
-  width: 72%; height: 82%; display: grid; place-items: center;
-  transform-origin: center center; transition: opacity 0.15s;
+  width: 78%; height: 86%; display: grid; place-items: center;
+  transform-origin: center center; transition: opacity 0.12s;
 }
-.guide-box svg { width: 100%; height: 100%; overflow: visible; }
+.guide-box canvas { width: 100% !important; height: 100% !important; display: block; }
 .drag-hint {
   position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
   background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; padding: 4px 10px;
@@ -315,22 +236,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .z-btn.active { background: #fff; color: var(--ink); }
 .vf-slider { flex: 1; accent-color: #fff; height: 4px; }
 
-/* Mode Segmented Bar (Ghost / Outline / Off / Flip) */
-.mode-bar {
-  display: flex; justify-content: center; margin: 12px 0;
-}
+/* Mode Segmented Bar */
+.mode-bar { display: flex; justify-content: center; margin: 10px 0; }
 .mode-seg {
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
   padding: 4px; display: inline-flex; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 .mode-seg button {
-  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted);
+  padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--muted);
 }
 .mode-seg button.active { background: var(--ink); color: #fff; }
 
 /* Shutter Row */
 .shutter-row {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 12px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 10px;
 }
 .cam-side-btn {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -341,7 +260,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--border); display: grid; place-items: center; font-size: 18px;
 }
 .shutter-outer {
-  width: 76px; height: 76px; border-radius: 50%; padding: 4px;
+  width: 74px; height: 74px; border-radius: 50%; padding: 4px;
   border: 3px solid var(--green); display: grid; place-items: center;
   box-shadow: 0 6px 18px rgba(34,197,94,0.25);
 }
@@ -352,21 +271,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .shutter-outer:active .shutter-inner { transform: scale(0.9); }
 
 /* Ring light & Pose strip */
-.ring-colors { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 12px; }
-.r-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+.ring-colors { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 10px; }
+.r-dot { width: 25px; height: 25px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
 .r-dot.active { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pose-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
 .pose-strip::-webkit-scrollbar { display: none; }
 .strip-item {
   flex: none; width: 54px; height: 68px; border-radius: 14px; background: var(--surface);
-  border: 2px solid var(--border); display: grid; place-items: center; padding: 4px;
+  border: 2px solid var(--border); display: grid; place-items: center; padding: 3px; overflow: hidden;
 }
 .strip-item.active { border-color: var(--ink); background: var(--gold-soft); }
-.strip-item svg { height: 88%; width: auto; }
+.strip-item img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Post-capture Look Editor Modal */
+/* Bottom Sheets */
 .modal-sheet {
-  position: fixed; inset: 0; z-index: 90; background: rgba(28,25,23,0.6);
+  position: fixed; inset: 0; z-index: 90; background: rgba(28,25,23,0.62);
   display: flex; align-items: flex-end; justify-content: center;
 }
 .sheet-box {
@@ -374,6 +293,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: var(--bg); border-radius: 28px 28px 0 0;
   padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 0px));
 }
+.det-3d-stage {
+  background: radial-gradient(circle at 50% 35%, #FDFBF7, #E2D9C5);
+  border-radius: 20px; height: 250px; width: 100%; margin-bottom: 10px;
+  position: relative; overflow: hidden; touch-action: none; cursor: grab;
+}
+.det-3d-stage canvas { width: 100% !important; height: 100% !important; display: block; }
+.photog-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 16px; margin: 16px 0;
+}
+.photog-grid { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; margin-top: 10px; }
+.spec-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+
+/* Look Editor */
 .look-preview {
   position: relative; width: 100%; aspect-ratio: 3/4; max-height: 46vh;
   border-radius: 20px; overflow: hidden; background: #000; margin: 12px 0;
@@ -395,14 +328,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .l-thumb.active { color: var(--ink); font-weight: 700; }
 .l-thumb.active img { border-color: var(--ink); }
 
-/* Photographer Guide Card in Detail */
-.photog-box {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-  padding: 16px; margin: 16px 0;
-}
-.photog-grid { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; margin-top: 10px; }
-.spec-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
-
 /* Profile & Feed */
 .profile-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
@@ -413,12 +338,50 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--gold);
   background: var(--surface-soft); display: grid; place-items: center; overflow: hidden;
 }
+.prof-av img { width: 100%; height: 100%; object-fit: contain; }
 .prof-stats { display: flex; gap: 18px; }
 .prof-stats div b { display: block; font-size: 18px; }
 .prof-stats div span { font-size: 12px; color: var(--muted); }
 .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 14px; overflow: hidden; }
 .feed-item { aspect-ratio: 3/4; position: relative; background: var(--surface-soft); }
 .feed-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Onboarding */
+.ob-wrap {
+  position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow-y: auto;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.ob-inner { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; min-height: 100%; }
+.ob-prog { height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 14px; }
+.ob-prog-bar { height: 100%; background: var(--ink); transition: width 0.3s ease; }
+.ob-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ob-title { font-size: 36px; line-height: 1.05; text-align: center; margin-bottom: 10px; }
+.ob-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+.feel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.feel-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 20px 14px; text-align: center; }
+.feel-card.active { border-color: var(--ink); }
+.feel-emoji { width: 52px; height: 52px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 26px; margin: 0 auto 10px; }
+.feel-card b { display: block; font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+.feel-card span { font-size: 12.5px; color: var(--muted); }
+.bubbles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 26px; }
+.bubble { width: 128px; height: 128px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 13px; font-weight: 600; }
+.bubble span.em { font-size: 26px; margin-bottom: 6px; }
+.bubble.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.moment-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 12px 16px; scrollbar-width: none; }
+.moment-card { flex: 0 0 82%; scroll-snap-align: center; background: linear-gradient(160deg, #2D2622 0%, #57493E 55%, #B89B72 100%); color: #fff; border-radius: 26px; padding: 20px; height: 280px; display: flex; flex-direction: column; justify-content: space-between; border: 3px solid transparent; }
+.moment-card.active { border-color: var(--gold); }
+.moment-pill { align-self: flex-start; background: rgba(255,255,255,0.9); color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.moment-card h3 { font-family: var(--serif); font-size: 30px; margin: 0 0 4px; }
+.polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+.polaroid { background: var(--surface); padding: 10px 10px 16px; border-radius: 6px; border: 1.5px solid var(--border); text-align: center; }
+.polaroid.active { border-color: var(--ink); }
+.pol-box { aspect-ratio: 1/1; background: var(--surface-soft); border-radius: 4px; display: grid; place-items: center; font-size: 38px; margin-bottom: 10px; }
+.polaroid b { font-family: var(--serif); font-style: italic; font-size: 18px; }
+.name-input { width: 100%; border: none; border-bottom: 2px solid var(--gold); background: transparent; font-family: var(--serif); font-size: 36px; text-align: center; color: var(--ink); padding: 8px; margin: 16px 0 8px; outline: none; }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+.plan-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px; }
+.plan-tile small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.plan-tile b { display: block; font-family: var(--serif); font-size: 20px; margin-top: 2px; }
 
 /* Bottom Tab Bar */
 .tabbar {
@@ -435,7 +398,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tab-btn.active { color: var(--ink); }
 .tab-btn svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.9; }
 
-/* Flash & Toast */
 .flash-overlay { position: fixed; inset: 0; background: #fff; z-index: 200; pointer-events: none; opacity: 0; }
 .flash-overlay.go { animation: flashAnim 0.35s ease-out; }
 @keyframes flashAnim { from { opacity: 0.95; } to { opacity: 0; } }
@@ -449,41 +411,53 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 </head>
 <body>
 
-<!-- Global SVG Definitions for 3D Shaded Mannequin -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="mqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="55%" stop-color="#EAE2D3"/>
-      <stop offset="100%" stop-color="#C8BCA6"/>
-    </linearGradient>
-  </defs>
-</svg>
-
 <div class="app">
   <!-- Top Bar -->
   <header class="topbar">
     <span class="brand-logo">Prima</span>
     <div style="display:flex;gap:8px;align-items:center">
-      <span id="userPlanPill" style="font-size:12px;font-weight:600;background:var(--gold-soft);color:var(--ink);padding:5px 11px;border-radius:999px">Plán na míru</span>
+      <span id="poseCountBadge" style="font-size:12px;font-weight:700;background:var(--gold-soft);color:var(--ink);padding:5px 11px;border-radius:999px">104 3D póz</span>
       <button class="icon-btn" id="btnOpenOb" title="Nastavit plán">✦</button>
     </div>
   </header>
 
-  <!-- VIEW 1: NÁPADY (POSES) -->
+  <!-- VIEW 1: NÁPADY (104 SCULPTED 3D POSES) -->
   <main id="view-napady" class="sec-pad">
     <div id="dailyHero"></div>
+
+    <!-- Quick Pose & Camera Tips -->
+    <details class="tips-card">
+      <summary>
+        <span>💡 Rychlé tipy pro pózování a fotoaparát</span>
+        <span style="color:var(--gold);font-size:12px">Zobrazit ▾</span>
+      </summary>
+      <ul class="tips-list">
+        <li><b>Přenes váhu:</b> Opři se o zadní nohu a lehce pokrč jedno koleno, abys nepůsobil strnule.</li>
+        <li><b>Zaměstnej ruce:</b> Dej ruku v bok, uprav si bundu či vlasy nebo drž doplněk, ať ruce jen nevisí.</li>
+        <li><b>Natoč tělo (30–45°):</b> Nestůj čelem přímo do objektivu, mírný úhel dělá mnohem lepší siluetu.</li>
+        <li><b>Uhni pohledem a vrať se:</b> Podívej se na vteřinu mimo objektiv pro uvolnění výrazu a pak zpět.</li>
+        <li><b>Hraj si s úrovněmi:</b> Sedni si na schody, opři se o zeď nebo vykroč směrem ke kameře.</li>
+        <li><b>Světlo a pozadí:</b> Stoupni si čelem k měkkému světlu (okno, stín) a pár kroků od rušného pozadí.</li>
+      </ul>
+    </details>
+
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="search" id="searchInp" placeholder="Hledat pózu (např. kapsy, pár, schody, auto, skok)...">
+    </div>
+
     <div class="chips" id="catChips"></div>
     <div class="pose-grid" id="poseGrid"></div>
+    <div id="loadMoreWrap" style="margin:18px 0 8px;text-align:center"></div>
   </main>
 
-  <!-- VIEW 2: KAMERA (STUDIO) -->
+  <!-- VIEW 2: KAMERA (LIVE 3D STUDIO) -->
   <main id="view-kamera" class="cam-shell" hidden>
     <div class="vf-wrap" id="vfWrap">
       <video id="camVideo" autoplay playsinline muted></video>
       <div id="camFallback" hidden>
         <div style="text-align:center;padding:16px">
-          <p style="font-weight:700;margin-bottom:6px">Živý fotoaparát vyžaduje HTTPS nebo povolení</p>
+          <p style="font-weight:700;margin-bottom:6px">Živý fotoaparát vyžaduje povolení</p>
           <button class="btn-sec" id="btnRetryCam" style="background:#fff;color:#1C1917;padding:8px 14px;font-size:12.5px">Zapnout fotoaparát</button>
         </div>
       </div>
@@ -493,7 +467,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="vf-hud-top">
         <div class="hud-step-row">
           <span class="hud-num" id="hudStepNum">1</span>
-          <span class="hud-step-text" id="hudStepText">Postav se přirozeně</span>
+          <span class="hud-step-text" id="hudStepText">Přenes váhu na zadní nohu</span>
           <button class="hud-next" id="hudStepNext">1/3 ›</button>
         </div>
         <div class="hud-cam-tip" id="hudCamTip">📱 Telefon ve výšce hrudníku · drž rovně</div>
@@ -501,20 +475,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
       <!-- Coach Feedback & Live Match Score Ring -->
       <div class="vf-coach-row">
-        <div class="coach-pill" id="coachText">Zarovnej postavu s manekýnem</div>
-        <div class="score-badge" id="scoreBadge">
+        <div class="coach-pill" id="coachText">Zarovnej postavu s 3D modelem</div>
+        <div class="score-badge">
           <svg viewBox="0 0 56 56">
             <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4.5"/>
             <circle id="scoreRing" cx="28" cy="28" r="23" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="90"/>
           </svg>
-          <b id="scoreVal">42</b>
+          <b id="scoreVal">44</b>
         </div>
       </div>
 
-      <!-- Draggable & Pinchable 3D Mannequin Guide -->
+      <!-- Real-Time WebGL 3D Sculpted Mannequin Guide -->
       <div class="guide-layer" id="guideLayer">
-        <div class="guide-box mq-ghost" id="guideBox"></div>
-        <div class="drag-hint">✥ Přetáhni nebo přibliž manekýna</div>
+        <div class="guide-box" id="guideBox"></div>
+        <div class="drag-hint">✥ Přetáhni · dvěma prsty přibliž / otoč 3D</div>
       </div>
 
       <!-- Bottom VF Zoom & Opacity -->
@@ -524,16 +498,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <button class="z-btn" data-zoom="1.5">1.5×</button>
           <button class="z-btn" data-zoom="2">2×</button>
         </div>
-        <input type="range" class="vf-slider" id="opRange" min="15" max="100" value="75" title="Průhlednost vodítka">
+        <input type="range" class="vf-slider" id="opRange" min="15" max="100" value="80" title="Průhlednost 3D modelu">
         <button class="z-btn" id="btnRatio" style="width:auto;padding:0 9px;background:rgba(0,0,0,0.55)">3:4</button>
       </div>
     </div>
 
-    <!-- Ghost / Outline / Off / Flip Bar -->
+    <!-- 3D Socha / Obrys / Vypnuto / Otočit Bar -->
     <div class="mode-bar">
       <div class="mode-seg" id="modeSeg">
-        <button data-mode="ghost" class="active">Ghost</button>
-        <button data-mode="outline">Obrys</button>
+        <button data-mode="sculpt" class="active">3D Socha</button>
+        <button data-mode="wire">Obrys</button>
         <button data-mode="off">Vypnuto</button>
         <button data-flip="1">⇄ Zrcadlit</button>
       </div>
@@ -542,12 +516,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <!-- Screen Ring Light Selector -->
     <div class="ring-colors" id="ringColors">
       <span style="font-size:12px;color:var(--muted);font-weight:600">Světlo:</span>
-      <button class="r-dot active" data-ring="none" style="background:var(--surface);border-color:var(--border)" title="Bez světla"></button>
-      <button class="r-dot" data-ring="#FACC15" style="background:#FACC15" title="Teplá žlutá"></button>
-      <button class="r-dot" data-ring="#FB923C" style="background:#FB923C" title="Zlatá hodina"></button>
-      <button class="r-dot" data-ring="#F43F5E" style="background:#F43F5E" title="Růžová záře"></button>
-      <button class="r-dot" data-ring="#A855F7" style="background:#A855F7" title="Večerní fialová"></button>
-      <button class="r-dot" data-ring="#38BDF8" style="background:#38BDF8" title="Studená modrá"></button>
+      <button class="r-dot active" data-ring="none" style="background:var(--surface);border-color:var(--border)"></button>
+      <button class="r-dot" data-ring="#FACC15" style="background:#FACC15"></button>
+      <button class="r-dot" data-ring="#FB923C" style="background:#FB923C"></button>
+      <button class="r-dot" data-ring="#F43F5E" style="background:#F43F5E"></button>
+      <button class="r-dot" data-ring="#A855F7" style="background:#A855F7"></button>
+      <button class="r-dot" data-ring="#38BDF8" style="background:#38BDF8"></button>
     </div>
 
     <!-- Shutter & Camera Actions -->
@@ -591,7 +565,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div class="prof-av" id="profAv"></div>
         <div>
           <h2 id="profName" style="font-size:26px">Martin</h2>
-          <p style="margin:2px 0 8px;font-size:12.5px;color:var(--muted)">Sbírám momenty ✨ · Foceno s Prima</p>
+          <p style="margin:2px 0 8px;font-size:12.5px;color:var(--muted)">Sbírám momenty ✨ · 3D Studio Prima</p>
           <div class="prof-stats" id="profStats"></div>
         </div>
       </div>
@@ -608,11 +582,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="tabbar-in">
     <button class="tab-btn active" data-tab="napady">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-      <span>Nápady</span>
+      <span>Nápady (104)</span>
     </button>
     <button class="tab-btn" data-tab="kamera">
       <svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      <span>Kamera</span>
+      <span>3D Kamera</span>
     </button>
     <button class="tab-btn" data-tab="profil">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
@@ -621,16 +595,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
 </nav>
 
-<!-- Pose Detail Bottom Sheet -->
+<!-- Interactive 360° 3D Pose Detail Sheet -->
 <div class="modal-sheet" id="detailModal" hidden>
   <div class="sheet-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <span id="detTags" style="font-size:12px;font-weight:600;color:var(--gold)"></span>
+      <span id="detTags" style="font-size:12px;font-weight:700;color:var(--gold)"></span>
       <button class="icon-btn" id="btnCloseDetail">✕</button>
     </div>
-    <div class="mannequin-box" id="detArt" style="aspect-ratio:16/11;margin-bottom:12px;cursor:grab"></div>
-    <input type="range" id="detRot" min="0" max="359" value="20" style="width:100%;accent-color:var(--ink);margin-bottom:10px">
-    <h2 id="detTitle" style="font-size:30px;margin-bottom:4px"></h2>
+    <div class="det-3d-stage" id="det3dStage">
+      <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);background:rgba(255,255,255,0.75);padding:3px 10px;border-radius:999px;pointer-events:none">↻ Otáčej prstem o 360°</span>
+    </div>
+    <input type="range" id="detRot" min="-180" max="180" value="18" style="width:100%;accent-color:var(--ink);margin-bottom:10px">
+    <h2 id="detTitle" style="font-size:28px;margin-bottom:4px"></h2>
     <p id="detDesc" style="color:var(--muted);font-size:14px;margin-bottom:14px"></p>
     <b style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Jak na to</b>
     <ol id="detSteps" style="padding-left:20px;margin:8px 0 16px;display:grid;gap:8px;font-size:14px"></ol>
@@ -638,20 +614,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div style="font-family:var(--serif);font-size:21px;font-weight:700">Pro <em>fotografa</em></div>
       <div style="font-size:12px;color:var(--muted)">Ukaž tomu, kdo drží telefon</div>
       <div class="photog-grid">
-        <div style="background:var(--bg);border-radius:12px;padding:8px;text-align:center">
-          <svg viewBox="0 0 60 70" width="48" height="56"><circle cx="20" cy="14" r="5" fill="#D6D3D1"/><rect x="16" y="21" width="8" height="24" rx="4" fill="#D6D3D1"/><line x1="26" y1="36" x2="44" y2="36" stroke="#A3844E" stroke-width="2" stroke-dasharray="2 2"/><rect x="45" y="30" width="5" height="10" rx="1" fill="#1C1917"/></svg>
-        </div>
+        <div style="background:var(--bg);border-radius:12px;padding:8px;text-align:center;font-size:28px">📸</div>
         <div id="detSpecs"></div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button class="btn-primary" id="btnTryPose">Zkusit v kameře</button>
+      <button class="btn-primary" id="btnTryPose">Zkusit v 3D kameře</button>
       <button class="btn-sec" id="btnDetFav">Uložit pózu</button>
     </div>
   </div>
 </div>
 
-<!-- Post-Capture Look Editor ("Pick your light") -->
+<!-- Post-Capture Look Editor -->
 <div class="modal-sheet" id="lookModal" hidden>
   <div class="sheet-box">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -660,7 +634,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     </div>
     <div class="look-preview">
       <img id="lookImg" alt="Náhled fotky">
-      <span class="look-tag" id="lookNameTag">Originál</span>
+      <span class="look-tag" id="lookNameTag">Golden Hour</span>
       <button class="compare-pill" id="btnCompare">Podrž pro srovnání</button>
     </div>
     <div class="look-cats" id="lookCats"></div>
@@ -673,7 +647,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
 </div>
 
-<!-- Interactive Onboarding Flow -->
+<!-- Onboarding -->
 <div class="ob-wrap" id="obWrap" hidden>
   <div class="ob-inner">
     <div class="ob-prog"><div class="ob-prog-bar" id="obProgBar" style="width:16%"></div></div>
@@ -692,146 +666,518 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <script>
 (function() {
   const $ = s => document.querySelector(s);
-  const J = ['h','n','sl','sr','el','er','wl','wr','pl','pr','kl','kr','al','ar'];
-  const SEG = [['n','sl'],['n','sr'],['sl','el'],['el','wl'],['sr','er'],['er','wr'],['pl','pr'],['pl','kl'],['kl','al'],['pr','kr'],['kr','ar']];
-  function fig(a, z = [], ry = 0) {
-    const o = { ry };
-    J.forEach((k, i) => o[k] = [a[i][0], a[i][1], z[i] || 0]);
-    return o;
+
+  /* ============================================================================
+     1. TRUE 3D SCULPTED ARTICULATED ANATOMY ENGINE (THREE.JS)
+     Vymodelovaná 3D socha z vysoce hladkých organických objemů (hlava, krk,
+     tvarovaný hrudník, pas, boky, ramena, paže, předloktí, dlaně, stehna, lýtka, chodidla)
+     ============================================================================ */
+  function createSculptedFigure(material) {
+    const root = new THREE.Group();
+    const parts = {};
+
+    function addLimb(parent, name, rTop, rBot, len, yOffset = 0, zScale = 0.85) {
+      const g = new THREE.Group();
+      g.position.y = yOffset;
+      parent.add(g);
+
+      // Joint sphere
+      const jGeo = new THREE.SphereGeometry(rTop * 1.02, 20, 16);
+      jGeo.scale(1, 1, zScale);
+      const jMesh = new THREE.Mesh(jGeo, material);
+      g.add(jMesh);
+
+      // Sculpted tapered muscle cylinder
+      const cGeo = new THREE.CylinderGeometry(rTop, rBot, len, 24, 1);
+      cGeo.scale(1, 1, zScale);
+      const cMesh = new THREE.Mesh(cGeo, material);
+      cMesh.position.y = -len / 2;
+      g.add(cMesh);
+
+      // End cap
+      const eGeo = new THREE.SphereGeometry(rBot * 0.98, 18, 14);
+      eGeo.scale(1, 1, zScale);
+      const eMesh = new THREE.Mesh(eGeo, material);
+      eMesh.position.y = -len;
+      g.add(eMesh);
+
+      parts[name] = g;
+      return g;
+    }
+
+    // Pelvis / Hips (sculpted anatomical block)
+    const pelvis = new THREE.Group();
+    pelvis.position.y = 0.05;
+    root.add(pelvis);
+    parts.pelvis = pelvis;
+
+    const pelGeo = new THREE.SphereGeometry(0.145, 24, 18);
+    pelGeo.scale(1.18, 0.82, 0.78);
+    const pelMesh = new THREE.Mesh(pelGeo, material);
+    pelvis.add(pelMesh);
+
+    // Waist / Lower Torso
+    const waist = new THREE.Group();
+    waist.position.y = 0.08;
+    pelvis.add(waist);
+    parts.waist = waist;
+
+    const waistGeo = new THREE.CylinderGeometry(0.135, 0.145, 0.22, 24);
+    waistGeo.scale(1.12, 1, 0.75);
+    const waistMesh = new THREE.Mesh(waistGeo, material);
+    waistMesh.position.y = 0.11;
+    waist.add(waistMesh);
+
+    // Chest / Upper Ribcage
+    const chest = new THREE.Group();
+    chest.position.y = 0.22;
+    waist.add(chest);
+    parts.chest = chest;
+
+    const chestGeo = new THREE.SphereGeometry(0.168, 28, 22);
+    chestGeo.scale(1.16, 1.15, 0.76);
+    const chestMesh = new THREE.Mesh(chestGeo, material);
+    chestMesh.position.y = 0.12;
+    chest.add(chestMesh);
+
+    // Neck & Sculpted Head
+    const neck = new THREE.Group();
+    neck.position.y = 0.28;
+    chest.add(neck);
+    parts.neck = neck;
+
+    const neckGeo = new THREE.CylinderGeometry(0.048, 0.058, 0.11, 20);
+    const neckMesh = new THREE.Mesh(neckGeo, material);
+    neckMesh.position.y = 0.05;
+    neck.add(neckMesh);
+
+    const head = new THREE.Group();
+    head.position.y = 0.11;
+    neck.add(head);
+    parts.head = head;
+
+    const headGeo = new THREE.SphereGeometry(0.105, 28, 24);
+    headGeo.scale(0.86, 1.16, 0.96);
+    const headMesh = new THREE.Mesh(headGeo, material);
+    headMesh.position.y = 0.105;
+    head.add(headMesh);
+
+    // Subtle nose bridge for clear 3D facing orientation
+    const noseGeo = new THREE.ConeGeometry(0.016, 0.04, 12);
+    const noseMesh = new THREE.Mesh(noseGeo, material);
+    noseMesh.rotation.x = Math.PI / 2;
+    noseMesh.position.set(0, 0.095, 0.102);
+    head.add(noseMesh);
+
+    // Left & Right Arms
+    const lShoulder = addLimb(chest, 'lShoulder', 0.056, 0.044, 0.27, 0.24, 0.95);
+    lShoulder.position.x = 0.205;
+    const lElbow = addLimb(lShoulder, 'lElbow', 0.043, 0.032, 0.25, -0.27, 0.92);
+    const lHand = addLimb(lElbow, 'lHand', 0.030, 0.022, 0.11, -0.25, 0.65);
+
+    const rShoulder = addLimb(chest, 'rShoulder', 0.056, 0.044, 0.27, 0.24, 0.95);
+    rShoulder.position.x = -0.205;
+    const rElbow = addLimb(rShoulder, 'rElbow', 0.043, 0.032, 0.25, -0.27, 0.92);
+    const rHand = addLimb(rElbow, 'rHand', 0.030, 0.022, 0.11, -0.25, 0.65);
+
+    // Left & Right Legs
+    const lHip = addLimb(pelvis, 'lHip', 0.082, 0.058, 0.42, -0.04, 0.95);
+    lHip.position.x = 0.098;
+    const lKnee = addLimb(lHip, 'lKnee', 0.056, 0.038, 0.41, -0.42, 0.92);
+    const lFoot = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.045, 0.18), material);
+    lFoot.position.set(0, -0.42, 0.045);
+    lKnee.add(lFoot);
+
+    const rHip = addLimb(pelvis, 'rHip', 0.082, 0.058, 0.42, -0.04, 0.95);
+    rHip.position.x = -0.098;
+    const rKnee = addLimb(rHip, 'rKnee', 0.056, 0.038, 0.41, -0.42, 0.92);
+    const rFoot = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.045, 0.18), material);
+    rFoot.position.set(0, -0.42, 0.045);
+    rKnee.add(rFoot);
+
+    return { root, parts };
   }
 
-  /* 16 Rich Poses Across All Categories & Photo Moments */
-  const POSES = [
-    { id:'kapsy', name:'Ruce v kapsách', cat:'solo', moment:'city', desc:'Uvolněný postoj, který sluší každému.',
-      steps:['Přenes váhu na zadní nohu, přední lehce pokrč.','Zasuň ruce do kapes a palce nech venku.','Bradu mírně skloň a podívej se lehce mimo objektiv.'],
-      tip:{ h:'110 cm (hrudník)', d:'2,5 m', f:'1× (35 mm)', note:'Foť lehce zespodu pro delší siluetu.' },
-      figs:[fig([[50,18],[50,30],[40,34],[60,34],[34,54],[66,54],[43,70],[57,70],[44,80],[56,80],[43,115],[59,114],[42,150],[62,148]], [0,0,0,0,-4,-4,2,2,0,0,4,-2,0,-3])] },
-    { id:'vlasy', name:'Ruka ve vlasech', cat:'solo', moment:'vacation', desc:'Přirozený portrét s pohybem v rukou.',
-      steps:['Zvedni jednu ruku a jemně se dotkni vlasů.','Loket drž od těla, ať vznikne vzdušný trojúhelník.','Druhou ruku opři o bok nebo nech volně.'],
-      tip:{ h:'150 cm (úroveň očí)', d:'1,8 m', f:'2× (50 mm)', note:'Hlídaj, aby ruka nezakrývala obličej.' },
-      figs:[fig([[50,18],[50,30],[40,34],[60,34],[35,54],[72,24],[42,74],[58,14],[44,80],[56,80],[45,115],[55,115],[50,150],[46,150]], [0,0,0,0,0,-3,0,4,0,0,0,0,4,-4])] },
-    { id:'brada', name:'Brada v dlani', cat:'solo', moment:'dinner', desc:'Ideální póza ke stolu v kavárně nebo restauraci.',
-      steps:['Opři loket o stůl a dlaní jemně podepři tvář.','Druhou ruku polož volně na hranu stolu.','Lehce nakloň hlavu a usměj se očima.'],
-      tip:{ h:'115 cm (výška stolu)', d:'1,2 m', f:'1× (35 mm)', note:'Skvělé při teplém večerním osvětlení.' },
-      figs:[fig([[52,22],[50,34],[40,38],[60,38],[36,62],[64,52],[48,66],[55,29],[44,84],[56,84],[44,118],[56,118],[44,150],[56,150]], [3,0,0,0,4,8,8,12,0,0,0,0,0,0])] },
-    { id:'chuze', name:'Chůze k foťáku', cat:'pohyb', moment:'city', desc:'Krok vpřed okamžitě odbourá strnulost.',
-      steps:['Odejdi o 4 kroky dál a vyraz pomalu vpřed.','Nech ruce přirozeně houpat podél těla.','Dívej se před sebe nebo se ohlédni do strany.'],
-      tip:{ h:'125 cm', d:'4 m', f:'1× (35 mm)', note:'Foť v sérii, nejlepší je moment dokročení.' },
-      figs:[fig([[52,18],[51,30],[41,34],[61,34],[33,52],[68,50],[28,72],[74,66],[45,80],[57,80],[36,112],[62,114],[28,148],[70,146]], [0,0,0,0,0,0,-8,8,0,0,12,-10,18,-14])] },
-    { id:'zabradli', name:'Opření o zábradlí', cat:'solo', moment:'vacation', desc:'Vyhlídka, balkon nebo pobřeží.',
-      steps:['Opři se bokem o zábradlí a jednu ruku na něj polož.','Druhou ruku zvedni ke spánku nebo do vlasů.','Prohni mírně záda a natoč ramena k foťáku.'],
-      tip:{ h:'135 cm', d:'2,5 m', f:'0.5× / 1×', note:'Zahrň do záběru výhled v pozadí.' },
-      figs:[fig([[48,18],[50,30],[39,34],[61,34],[32,54],[72,26],[34,74],[58,15],[43,80],[55,80],[42,115],[57,115],[41,150],[54,150]], [2,0,-2,2,4,-2,6,4,0,0,3,-2,2,-2])] },
-    { id:'rameno', name:'Pohled přes rameno', cat:'solo', moment:'everyday', desc:'Tajemný a lichotivý úhel zezadu.',
-      steps:['Postav se zády nebo bokem ke kameře.','Otoč pouze hlavu přes rameno k objektivu.','Rameno blíž ke kameře lehce spusť dolů.'],
-      tip:{ h:'145 cm', d:'2 m', f:'2× (50 mm)', note:'Vynikne linie krku a outfit.' },
-      figs:[fig([[57,18],[52,30],[45,34],[60,34],[40,54],[62,54],[46,72],[58,72],[47,80],[57,80],[46,115],[56,115],[45,150],[58,150]], [5,1,-7,7,-6,6,-4,8,-3,3,-1,1,-2,2])] },
-    { id:'vodopad', name:'Náklon s pokrčeným kolenem', cat:'solo', moment:'vacation', desc:'Dynamická póza do přírody nebo ke zdi.',
-      steps:['Opři jednu ruku o skálu nebo zeď vedle sebe.','Druhou ruku dej v bok a pokrč jedno koleno.','Bradu zvedni lehce nahoru.'],
-      tip:{ h:'120 cm', d:'3 m', f:'1× (35 mm)', note:'Skvělé pro celou postavu v krajině.' },
-      figs:[fig([[50,18],[50,30],[40,34],[60,34],[26,48],[68,52],[16,62],[58,76],[44,80],[56,80],[34,104],[56,115],[48,124],[56,150]], [0,0,0,0,0,4,0,4,0,0,10,0,4,0])] },
-    { id:'koleno2', name:'Dvojice s pokrčeným kolenem', cat:'par', moment:'datenight', desc:'Hravá párová póza do města.',
-      steps:['Nakloňte se rameny k sobě a obejměte se.','Oba zvedněte vnější koleno do strany.','Volnou ruku nechte přirozeně od těla.'],
-      tip:{ h:'125 cm', d:'3 m', f:'1× (35 mm)', note:'Držte telefon rovně ve výšce pasu.' },
-      figs:[
-        fig([[38,22],[39,34],[31,38],[47,38],[22,52],[55,40],[14,66],[62,38],[35,82],[45,82],[26,106],[45,116],[42,124],[45,150]], [0,0,0,0,0,4,0,6,0,0,10,0,4,0]),
-        fig([[62,18],[61,30],[53,34],[69,34],[48,44],[73,54],[42,40],[70,74],[55,80],[65,80],[55,115],[74,104],[55,150],[58,122]], [0,0,0,0,4,0,6,0,0,0,0,10,0,4])
-      ] },
-    { id:'objeti', name:'Objetí zezadu s květinou', cat:'par', moment:'datenight', desc:'Romantický záběr z procházky.',
-      steps:['Postavte se těsně k sobě čelem k sobě.','Ruce položte na zadní kapsy nebo kolem pasu.','Lehce se usmějte a nakloňte hlavy k sobě.'],
-      tip:{ h:'135 cm', d:'2,2 m', f:'1× (35 mm)', note:'Foť mírně z úhlu, ať jsou vidět oba profily.' },
-      figs:[
-        fig([[46,24],[46,36],[38,40],[54,40],[34,56],[66,52],[42,78],[76,46],[41,84],[51,84],[41,116],[51,116],[41,150],[51,150]], [4,2,0,0,2,4,4,8,2,2,2,2,2,2]),
-        fig([[54,18],[54,30],[45,34],[63,34],[42,54],[66,54],[45,76],[63,76],[48,80],[60,80],[48,115],[60,115],[48,150],[60,150]], [-4,-2,0,0,-2,-2,-4,-4,-2,-2,-2,-2,-2,-2])
-      ] },
-    { id:'zima', name:'Ruce na čepici / brýlích', cat:'solo', moment:'winter', desc:'Zimní póza na hory nebo do kabátu.',
-      steps:['Zvedni obě ruce k hlavě nebo lyžařským brýlím.','Lokty roztáhni do stran a narovnej záda.','Podívej se mírně bokem do slunce.'],
-      tip:{ h:'140 cm', d:'2 m', f:'1× (35 mm)', note:'Vynikne na modrém nebi a sněhu.' },
-      figs:[fig([[50,18],[50,30],[40,34],[60,34],[28,22],[72,22],[42,14],[58,14],[44,80],[56,80],[44,115],[56,115],[44,150],[56,150]], [0,0,0,0,6,6,8,8,0,0,0,0,0,0])] },
-    { id:'narozeniny', name:'Pohodlně na křesle', cat:'sed', moment:'birthday', desc:'Uvolněná póza na oslavu nebo do interiéru.',
-      steps:['Opři se loktem o opěradlo sedačky.','Druhou ruku polož lehce na temeno hlavy.','Nohy natáhni šikmo do rohu záběru.'],
-      tip:{ h:'105 cm', d:'2,2 m', f:'1× (35 mm)', note:'Nech vyniknout atmosféru místnosti.' },
-      figs:[fig([[48,36],[49,48],[39,52],[59,52],[26,64],[70,34],[22,68],[52,28],[46,92],[58,92],[62,118],[70,114],[74,148],[82,144]], [4,2,0,0,6,4,10,6,0,0,14,12,20,18])] },
-    { id:'zrcadlo', name:'Selfie v zrcadle', cat:'solo', moment:'everyday', desc:'Klasika z výtahu, pokoje nebo kavárny.',
-      steps:['Drž telefon u hrudníku, aby nezakrýval obličej.','Druhou ruku dej do kapsy nebo na lem trička.','Jeden bok vysuň mírně do strany.'],
-      tip:{ h:'120 cm', d:'1,5 m', f:'1×', note:'Zapni světlo z displeje pro jemný lesk.' },
-      figs:[fig([[50,18],[50,30],[40,34],[60,34],[34,54],[68,46],[42,64],[62,32],[43,80],[56,80],[42,115],[58,115],[42,150],[60,150]], [0,0,0,0,2,8,4,12,0,0,2,-2,2,-2])] },
-    { id:'schody', name:'Sed na schodech', cat:'sed', moment:'city', desc:'Ležérní sed s opřenými lokty.',
-      steps:['Sedni si na schod a rozkroč mírně kolena.','Lokty opři o stehna a propleť prsty.','Předkloň se lehce k objektivu.'],
-      tip:{ h:'85 cm (nízko)', d:'2,5 m', f:'1× (35 mm)', note:'Foť z úrovně sedící postavy, ne shora.' },
-      figs:[fig([[50,48],[50,60],[40,64],[60,64],[35,84],[65,84],[44,96],[56,96],[44,104],[56,104],[34,124],[66,124],[40,150],[60,150]], [6,3,0,0,6,6,12,12,0,0,16,16,22,22])] },
-    { id:'auto', name:'Večerní selfie v autě', cat:'sed', moment:'everyday', desc:'Skvělé se světlem displeje po setmění.',
-      steps:['Opři se o sedadlo a natoč ramena ke kameře.','Jednu ruku zvedni lehce pod bradu.','Vyber teplý žlutý nebo růžový rámeček světla.'],
-      tip:{ h:'110 cm', d:'0,8 m', f:'1× (přední)', note:'Použij funkci Světlo z displeje.' },
-      figs:[fig([[50,24],[50,36],[39,40],[61,40],[30,66],[68,54],[26,84],[54,42],[44,90],[56,90],[42,122],[58,122],[42,150],[58,150]], [4,2,0,0,8,10,12,14,0,0,10,10,14,14])] },
-    { id:'zaruce', name:'Za ruce v pohybu', cat:'par', moment:'vacation', desc:'Spontánní momentka z cesty.',
-      steps:['Chyťte se za ruce a jděte vedle sebe.','Podívejte se na sebe a zasmějte se.','Volné ruce nechte přirozeně v pohybu.'],
-      tip:{ h:'120 cm', d:'4 m', f:'1× (35 mm)', note:'Foťte při chůzi v sérii.' },
-      figs:[
-        fig([[30,24],[32,36],[26,40],[38,40],[22,58],[46,54],[24,76],[56,64],[28,84],[36,84],[27,116],[37,116],[27,150],[37,150]], [0,0,0,0,0,0,0,0,0,0,8,-8,10,-10]),
-        fig([[70,24],[68,36],[62,40],[74,40],[54,54],[78,58],[56,64],[76,76],[64,84],[72,84],[63,116],[73,116],[63,150],[73,150]], [0,0,0,0,0,0,0,0,0,0,-8,8,-10,10])
-      ] },
-    { id:'skok', name:'Radostný výskok', cat:'pohyb', moment:'birthday', desc:'Maximum energie do jednoho záběru.',
-      steps:['Pokrč kolena a odraz se vzhůru.','Zvedni ruce nad hlavu do tvaru V.','Usmívej se už před odrazem.'],
-      tip:{ h:'80 cm (zespodu)', d:'4 m', f:'0.5× / 1×', note:'Nižší úhel dodá výšce skoku drama.' },
-      figs:[fig([[50,22],[50,34],[40,38],[60,38],[30,24],[70,24],[24,8],[76,8],[45,82],[55,82],[34,98],[66,98],[40,124],[60,124]], [0,0,0,0,0,0,2,2,0,0,8,8,-8,-8])] }
+  function applyPoseToFigure(figObj, poseData, offsetX = 0) {
+    const p = figObj.parts;
+    // Reset defaults
+    Object.values(p).forEach(g => g.rotation.set(0, 0, 0));
+    figObj.root.position.set(offsetX, poseData.rootY || 0, 0);
+    figObj.root.rotation.set(0, poseData.yaw || 0, 0);
+
+    const setR = (name, arr) => {
+      if (arr && p[name]) p[name].rotation.set(arr[0] || 0, arr[1] || 0, arr[2] || 0);
+    };
+    setR('pelvis', poseData.pelvis);
+    setR('waist', poseData.waist);
+    setR('chest', poseData.chest);
+    setR('head', poseData.head);
+    setR('lShoulder', poseData.lS);
+    setR('lElbow', poseData.lE);
+    setR('lHand', poseData.lH);
+    setR('rShoulder', poseData.rS);
+    setR('rElbow', poseData.rE);
+    setR('rHand', poseData.rH);
+    setR('lHip', poseData.lHip);
+    setR('lKnee', poseData.lKnee);
+    setR('rHip', poseData.rHip);
+    setR('rKnee', poseData.rKnee);
+  }
+
+  /* ============================================================================
+     2. GENERATE 104 DISTINCT SCULPTED 3D POSES (SOLO, COUPLE, WALK, SIT, SELFIE)
+     ============================================================================ */
+  const BASE_ARCHETYPES = [
+    {
+      name: 'Ruce v kapsách (klidný postoj)', cat: 'solo',
+      desc: 'Uvolněný postoj s váhou na zadní noze a rukama v kapsách.',
+      steps: ['Přenes váhu na zadní nohu a přední lehce pokrč.', 'Zasuň ruce do kapes a palce nech volně venku.', 'Natoč ramena o 30° a podívej se lehce mimo objektiv.'],
+      tip: { h: '115 cm (hrudník)', d: '2,5 m', f: '1× (35 mm)', note: 'Foť mírně zespodu pro delší siluetu.' },
+      f1: { yaw: 0.35, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.05], head: [0.05, -0.2, 0.04], lS: [0.1, 0, 0.25], lE: [-0.55, 0, -0.35], rS: [0.1, 0, -0.25], rE: [-0.55, 0, 0.35], lHip: [-0.18, 0, 0.08], lKnee: [0.35, 0, 0], rHip: [0.08, 0, -0.05], rKnee: [0.05, 0, 0] }
+    },
+    {
+      name: 'Ruka ve vlasech', cat: 'solo',
+      desc: 'Přirozený portrét s jemným pohybem ruky ve vlasech.',
+      steps: ['Zvedni pravou ruku a jemně se dotkni vlasů u spánku.', 'Loket otevři do strany, ať vznikne vzdušný prostor.', 'Druhou ruku opři o bok nebo nech volně.'],
+      tip: { h: '150 cm (úroveň očí)', d: '1,8 m', f: '2× (50 mm)', note: 'Hlídaj, aby ruka nezakrývala obličej.' },
+      f1: { yaw: -0.28, pelvis: [0, 0, 0.06], chest: [0, 0.12, -0.04], head: [-0.04, 0.25, -0.06], lS: [0.15, 0, 0.32], lE: [-0.4, 0, -0.45], rS: [-2.35, 0.2, -0.45], rE: [-1.85, 0, 0.3], lHip: [0.06, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.22, 0, -0.08], rKnee: [0.42, 0, 0] }
+    },
+    {
+      name: 'Pohled přes rameno', cat: 'solo',
+      desc: 'Lichotivý úhel zezadu s otočením hlavy ke kameře.',
+      steps: ['Postav se zády nebo bokem ke kameře.', 'Otoč pouze hlavu přes rameno k objektivu.', 'Rameno blíž ke kameře lehce spusť dolů.'],
+      tip: { h: '145 cm', d: '2,2 m', f: '2× (50 mm)', note: 'Vynikne linie zad, krku a outfit.' },
+      f1: { yaw: 2.45, pelvis: [0, 0, 0.05], chest: [0, 0.35, -0.04], head: [0.04, 0.85, 0.05], lS: [0.1, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.2, 0, -0.28], rE: [-0.6, 0, 0.4], lHip: [-0.15, 0, 0.05], lKnee: [0.28, 0, 0], rHip: [0.05, 0, -0.04], rKnee: [0.04, 0, 0] }
+    },
+    {
+      name: 'Chůze směrem ke kameře', cat: 'pohyb',
+      desc: 'Krok vpřed okamžitě odbourá strnulost na fotce.',
+      steps: ['Odejdi o 4 kroky dál a vyraz klidným krokem vpřed.', 'Nech ruce přirozeně houpat podél těla.', 'Podívej se lehce do strany nebo přímo do čočky.'],
+      tip: { h: '120 cm', d: '4 m', f: '1× (35 mm)', note: 'Použij sekvenční snímání (Burst mode).' },
+      f1: { yaw: 0.18, pelvis: [0.05, -0.15, 0.04], chest: [-0.04, 0.18, -0.03], head: [0, -0.1, 0.02], lS: [-0.35, 0, 0.16], lE: [-0.25, 0, 0], rS: [0.42, 0, -0.16], rE: [-0.35, 0, 0], lHip: [0.48, 0, 0.04], lKnee: [0.15, 0, 0], rHip: [-0.42, 0, -0.04], rKnee: [0.35, 0, 0] }
+    },
+    {
+      name: 'Opření o zábradlí / zeď', cat: 'solo',
+      desc: 'Ležérní opření bokem na vyhlídce nebo v ulici.',
+      steps: ['Opři se bokem o zábradlí a jednu ruku na něj polož.', 'Druhou ruku zvedni ke spánku nebo do kapsy.', 'Natoč ramena otevřeně ke kameře.'],
+      tip: { h: '135 cm', d: '2,5 m', f: '1× (35 mm)', note: 'Zahrň do záběru výhled v pozadí.' },
+      f1: { yaw: -0.45, pelvis: [0, 0, 0.12], chest: [0, 0.22, -0.14], head: [0.05, 0.35, 0.06], lS: [0.2, 0, 0.55], lE: [-0.45, 0, -0.2], rS: [-2.1, 0, -0.35], rE: [-1.7, 0, 0.25], lHip: [0.05, 0, 0.1], lKnee: [0.08, 0, 0], rHip: [-0.35, 0, -0.12], rKnee: [0.65, 0, 0] }
+    },
+    {
+      name: 'Sed na schodech', cat: 'sed',
+      desc: 'Uvolněný sed s opřenými lokty o stehna.',
+      steps: ['Sedni si na schod a rozkroč mírně kolena.', 'Lokty opři o stehna a propleť prsty.', 'Předkloň se lehce k objektivu.'],
+      tip: { h: '85 cm (nízko)', d: '2,2 m', f: '1× (35 mm)', note: 'Foť z úrovně sedící postavy, ne shora.' },
+      f1: { rootY: -0.34, yaw: 0.22, pelvis: [-0.15, 0, 0], waist: [0.22, 0, 0], chest: [0.18, 0, 0], head: [-0.25, -0.15, 0.03], lS: [-0.65, 0.2, 0.22], lE: [-1.15, 0, -0.35], rS: [-0.65, -0.2, -0.22], rE: [-1.15, 0, 0.35], lHip: [-1.35, -0.25, 0.15], lKnee: [1.45, 0, 0], rHip: [-1.25, 0.25, -0.15], rKnee: [1.35, 0, 0] }
+    },
+    {
+      name: 'Brada v dlani u stolu', cat: 'sed',
+      desc: 'Ideální póza v kavárně, restauraci nebo autě.',
+      steps: ['Opři loket o stůl a dlaní jemně podepři tvář.', 'Druhou ruku polož volně před sebe.', 'Nakloň lehce hlavu a usměj se očima.'],
+      tip: { h: '115 cm (výška stolu)', d: '1,2 m', f: '1× (35 mm)', note: 'Skvělé při teplém večerním osvětlení.' },
+      f1: { rootY: -0.28, yaw: -0.18, pelvis: [-0.1, 0, 0], chest: [0.12, 0.15, -0.05], head: [-0.08, 0.18, -0.12], lS: [-0.45, 0, 0.25], lE: [-1.2, 0, -0.5], rS: [-1.15, -0.2, -0.18], rE: [-2.15, 0, 0.25], lHip: [-1.4, 0, 0.08], lKnee: [1.4, 0, 0], rHip: [-1.4, 0, -0.08], rKnee: [1.4, 0, 0] }
+    },
+    {
+      name: 'Pár: Objetí a pokrčené koleno', cat: 'par',
+      desc: 'Hravá párová póza z procházky městem.',
+      steps: ['Nakloňte se rameny k sobě a obejměte se kolem pasu.', 'Oba zvedněte vnější koleno do strany.', 'Volnou ruku nechte přirozeně od těla.'],
+      tip: { h: '125 cm', d: '3 m', f: '1× (35 mm)', note: 'Držte telefon rovně ve výšce pasu.' },
+      f1: { yaw: 0.22, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.08], head: [0, -0.12, -0.08], lS: [0.1, 0, 0.35], lE: [-0.4, 0, -0.3], rS: [-0.4, 0, -0.65], rE: [-0.9, 0, 0.4], lHip: [-0.35, 0, 0.25], lKnee: [0.85, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.05, 0, 0] },
+      f2: { yaw: -0.22, pelvis: [0, 0, 0.06], chest: [0, 0.15, -0.08], head: [0, 0.12, 0.08], lS: [-0.4, 0, 0.65], lE: [-0.9, 0, -0.4], rS: [0.1, 0, -0.35], rE: [-0.4, 0, 0.3], lHip: [0.05, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.35, 0, -0.25], rKnee: [0.85, 0, 0] }
+    },
+    {
+      name: 'Pár: Čelem k sobě v objetí', cat: 'par',
+      desc: 'Blízký romantický záběr s pohledem na sebe.',
+      steps: ['Postavte se těsně k sobě a obejměte se.', 'Položte ruce na ramena nebo kolem pasu.', 'Nakloňte hlavy jemně k sobě.'],
+      tip: { h: '135 cm', d: '2,2 m', f: '1× (35 mm)', note: 'Foť mírně z úhlu, ať jsou vidět oba profily.' },
+      f1: { yaw: 1.25, pelvis: [0, 0, 0], chest: [0.05, 0, 0], head: [-0.08, -0.25, 0.06], lS: [-0.85, 0.3, 0.2], lE: [-1.1, 0, -0.3], rS: [-0.75, -0.3, -0.2], rE: [-1.0, 0, 0.3], lHip: [0, 0, 0.05], lKnee: [0.06, 0, 0], rHip: [-0.15, 0, -0.05], rKnee: [0.25, 0, 0] },
+      f2: { yaw: -1.25, pelvis: [0, 0, 0], chest: [0.05, 0, 0], head: [0.06, 0.25, -0.06], lS: [-0.6, 0.2, 0.25], lE: [-0.9, 0, -0.35], rS: [-0.6, -0.2, -0.25], rE: [-0.9, 0, 0.35], lHip: [-0.15, 0, 0.05], lKnee: [0.25, 0, 0], rHip: [0, 0, -0.05], rKnee: [0.06, 0, 0] }
+    },
+    {
+      name: 'Pár: Za ruce v pohybu', cat: 'par',
+      desc: 'Spontánní momentka z cesty nebo dovolené.',
+      steps: ['Chyťte se za ruce a jděte vedle sebe.', 'Podívejte se na sebe a zasmějte se.', 'Volné ruce nechte přirozeně v pohybu.'],
+      tip: { h: '120 cm', d: '4 m', f: '1× (35 mm)', note: 'Foťte v sérii během chůze.' },
+      f1: { yaw: 0.15, chest: [0, -0.2, 0], head: [0, -0.45, 0], lS: [0.25, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.25, 0, -0.42], rE: [-0.35, 0, 0.2], lHip: [0.42, 0, 0.05], lKnee: [0.15, 0, 0], rHip: [-0.35, 0, -0.05], rKnee: [0.3, 0, 0] },
+      f2: { yaw: -0.15, chest: [0, 0.2, 0], head: [0, 0.45, 0], lS: [-0.25, 0, 0.42], lE: [-0.35, 0, -0.2], rS: [0.25, 0, -0.18], rE: [-0.2, 0, 0], lHip: [-0.35, 0, 0.05], lKnee: [0.3, 0, 0], rHip: [0.42, 0, -0.05], rKnee: [0.15, 0, 0] }
+    },
+    {
+      name: 'Selfie v zrcadle', cat: 'selfie',
+      desc: 'Stylová póza do výtahu, pokoje nebo kavárny.',
+      steps: ['Drž telefon u hrudníku, aby nezakrýval obličej.', 'Druhou ruku dej do kapsy nebo na lem trička.', 'Vysuň jeden bok mírně do strany.'],
+      tip: { h: '120 cm', d: '1,5 m', f: '1×', note: 'Zapni světlo z displeje pro jemný lesk.' },
+      f1: { yaw: 0.2, pelvis: [0, 0, -0.08], chest: [0, -0.1, 0.05], head: [0.08, -0.12, 0.05], lS: [0.1, 0, 0.28], lE: [-0.5, 0, -0.35], rS: [-0.65, -0.25, -0.22], rE: [-1.85, 0, 0.25], lHip: [-0.2, 0, 0.06], lKnee: [0.38, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.04, 0, 0] }
+    },
+    {
+      name: 'Radostný výskok', cat: 'pohyb',
+      desc: 'Maximum energie a radosti do jednoho záběru.',
+      steps: ['Pokrč kolena a odraz se vzhůru.', 'Zvedni ruce nad hlavu do tvaru V.', 'Usmívej se už před odrazem.'],
+      tip: { h: '80 cm (zespodu)', d: '4 m', f: '0.5× / 1×', note: 'Nižší úhel dodá výšce skoku drama.' },
+      f1: { rootY: 0.16, yaw: 0.1, chest: [-0.08, 0, 0], head: [-0.12, 0, 0], lS: [-2.6, 0, 0.35], lE: [-0.25, 0, 0], rS: [-2.6, 0, -0.35], rE: [-0.25, 0, 0], lHip: [-0.45, 0, 0.18], lKnee: [1.1, 0, 0], rHip: [-0.45, 0, -0.18], rKnee: [1.1, 0, 0] }
+    },
+    {
+      name: 'Ruce na čepici / brýlích', cat: 'solo',
+      desc: 'Skvělá póza se slunečními nebo lyžařskými brýlemi.',
+      steps: ['Zvedni obě ruce k hlavě nebo brýlím.', 'Lokty otevři do stran a narovnej záda.', 'Podívej se mírně bokem do slunce.'],
+      tip: { h: '140 cm', d: '2 m', f: '1× (35 mm)', note: 'Vynikne na modrém nebi nebo horách.' },
+      f1: { yaw: -0.22, chest: [-0.05, 0.12, 0], head: [-0.06, 0.18, 0.04], lS: [-2.2, 0.2, 0.55], lE: [-1.95, 0, -0.25], rS: [-2.2, -0.2, -0.55], rE: [-1.95, 0, 0.25], lHip: [0.05, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.18, 0, -0.06], rKnee: [0.32, 0, 0] }
+    }
   ];
 
-  const MOMENTS = [
-    { id:'all', title:'Všechny pózy', sub:'Kompletní knihovna nápadů', badge:'16 póz', pose:'kapsy' },
-    { id:'vacation', title:'Dovolená', sub:'Výhledy, ulice a zlatá hodina', badge:'1 / 6', pose:'vlasy' },
-    { id:'city', title:'Den ve městě', sub:'Street style mezi dvěma kávami', badge:'2 / 6', pose:'kapsy' },
-    { id:'everyday', title:'Každý den & sítě', sub:'Zrcadlo, gauč, auto', badge:'3 / 6', pose:'zrcadlo' },
-    { id:'dinner', title:'Večeře & noc venku', sub:'Svíčky a světla velkoměsta', badge:'4 / 6', pose:'brada' },
-    { id:'datenight', title:'Rande ve dvou', sub:'Jen vy dva spolu', badge:'5 / 6', pose:'koleno2' },
-    { id:'birthday', title:'Narozeniny & oslava', sub:'Tvůj den, tvoje nejlepší fotky', badge:'6 / 6', pose:'narozeniny' },
-    { id:'winter', title:'Vánoce & zima', sub:'Sníh, šály a světýlka', badge:'Bonus', pose:'zima' }
+  const VARIATIONS = [
+    { tag: 'Zlatá hodina', yawMod: 0.22, headMod: -0.18, armLift: -0.15, kneeMod: 0.1 },
+    { tag: 'Ve městě', yawMod: -0.25, headMod: 0.2, armLift: 0.12, kneeMod: -0.05 },
+    { tag: 'Profilový úhel', yawMod: 0.65, headMod: -0.35, armLift: -0.1, kneeMod: 0.15 },
+    { tag: 'Uvolněný krok', yawMod: -0.12, headMod: 0.12, armLift: 0.2, kneeMod: 0.22 },
+    { tag: 'Večerní světla', yawMod: 0.32, headMod: -0.25, armLift: -0.2, kneeMod: 0.08 },
+    { tag: 'Na vyhlídce', yawMod: -0.45, headMod: 0.3, armLift: -0.12, kneeMod: 0.12 },
+    { tag: 'Editorial look', yawMod: 0.48, headMod: -0.4, armLift: 0.15, kneeMod: 0.18 },
+    { tag: 'Momentka', yawMod: -0.32, headMod: 0.28, armLift: -0.18, kneeMod: 0.05 }
   ];
 
+  function cloneAndVary(figSrc, v, mirror = false) {
+    const f = JSON.parse(JSON.stringify(figSrc));
+    const m = mirror ? -1 : 1;
+    f.yaw = ((f.yaw || 0) + v.yawMod) * m;
+    if (f.head) f.head[1] = ((f.head[1] || 0) + v.headMod) * m;
+    if (f.lS) f.lS[0] = (f.lS[0] || 0) + v.armLift;
+    if (f.lKnee) f.lKnee[0] = Math.max(0, (f.lKnee[0] || 0) + v.kneeMod);
+    return f;
+  }
+
+  const POSES = [];
+  let idx = 1;
+  VARIATIONS.forEach((v, vi) => {
+    BASE_ARCHETYPES.forEach((base, bi) => {
+      const id = `pose_${idx++}`;
+      const isOrig = vi === 0;
+      POSES.push({
+        id,
+        name: isOrig ? base.name : `${base.name.split(' (')[0]} · ${v.tag}`,
+        cat: base.cat,
+        desc: base.desc,
+        steps: base.steps,
+        tip: base.tip,
+        f1: isOrig ? base.f1 : cloneAndVary(base.f1, v, vi % 2 === 1),
+        f2: base.f2 ? (isOrig ? base.f2 : cloneAndVary(base.f2, v, vi % 2 === 1)) : null
+      });
+    });
+  });
+
+  /* ============================================================================
+     3. OFF-SCREEN WEBGL THUMBNAIL GENERATOR FOR ALL 104 SCULPTED 3D MODELS
+     ============================================================================ */
+  const thumbCache = {};
+  let thumbRenderer, thumbScene, thumbCam, thumbFig1, thumbFig2;
+
+  function initThumbEngine() {
+    thumbRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+    thumbRenderer.setSize(220, 280);
+    thumbRenderer.setPixelRatio(1);
+
+    thumbScene = new THREE.Scene();
+    thumbCam = new THREE.PerspectiveCamera(34, 220 / 280, 0.1, 20);
+    thumbCam.position.set(0, 0.05, 3.1);
+
+    const amb = new THREE.AmbientLight(0xFFFDF8, 0.72);
+    const key = new THREE.DirectionalLight(0xFFF6E5, 0.95);
+    key.position.set(2.2, 3.2, 2.8);
+    const rim = new THREE.DirectionalLight(0xD4B982, 0.55);
+    rim.position.set(-2.5, 1.5, -2.0);
+    thumbScene.add(amb, key, rim);
+
+    const sculptMat = new THREE.MeshStandardMaterial({
+      color: 0xEAE2D3,
+      roughness: 0.42,
+      metalness: 0.06
+    });
+    thumbFig1 = createSculptedFigure(sculptMat);
+    thumbFig2 = createSculptedFigure(sculptMat);
+    thumbScene.add(thumbFig1.root, thumbFig2.root);
+  }
+
+  function getPoseThumb(pose) {
+    if (thumbCache[pose.id]) return thumbCache[pose.id];
+    if (!thumbRenderer) initThumbEngine();
+
+    if (pose.f2) {
+      thumbFig2.root.visible = true;
+      applyPoseToFigure(thumbFig1, pose.f1, -0.28);
+      applyPoseToFigure(thumbFig2, pose.f2, 0.28);
+      thumbCam.position.z = 3.55;
+    } else {
+      thumbFig2.root.visible = false;
+      applyPoseToFigure(thumbFig1, pose.f1, 0);
+      thumbCam.position.z = 3.05;
+    }
+    thumbRenderer.render(thumbScene, thumbCam);
+    const url = thumbRenderer.domElement.toDataURL('image/png');
+    thumbCache[pose.id] = url;
+    return url;
+  }
+
+  /* ============================================================================
+     4. REAL-TIME 3D SCULPTED CAMERA OVERLAY & 360° DETAIL VIEWER
+     ============================================================================ */
+  let cam3d = null;
+  function initCamera3D() {
+    const box = $('#guideBox');
+    if (cam3d) return;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(320, 440);
+    box.innerHTML = '';
+    box.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 320 / 440, 0.1, 20);
+    camera.position.set(0, 0.05, 3.1);
+
+    const amb = new THREE.AmbientLight(0xFFFFFF, 0.78);
+    const key = new THREE.DirectionalLight(0xFFF8EB, 1.0);
+    key.position.set(2.5, 3.5, 3.0);
+    const rim = new THREE.DirectionalLight(0xFDE68A, 0.65);
+    rim.position.set(-2.5, 1.2, -2.2);
+    scene.add(amb, key, rim);
+
+    const matSculpt = new THREE.MeshStandardMaterial({
+      color: 0xF5EFE6,
+      roughness: 0.38,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.82
+    });
+    const matWire = new THREE.MeshBasicMaterial({
+      color: 0xFFFFFF,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.65
+    });
+
+    const f1 = createSculptedFigure(matSculpt);
+    const f2 = createSculptedFigure(matSculpt);
+    const rig = new THREE.Group();
+    rig.add(f1.root, f2.root);
+    scene.add(rig);
+
+    cam3d = { renderer, scene, camera, f1, f2, rig, matSculpt, matWire };
+  }
+
+  function renderCamera3D() {
+    if (!cam3d) initCamera3D();
+    const p = byId(state.curPose);
+    const isWire = state.guideMode === 'wire';
+
+    [cam3d.f1.root, cam3d.f2.root].forEach(r => {
+      r.traverse(obj => {
+        if (obj.isMesh) obj.material = isWire ? cam3d.matWire : cam3d.matSculpt;
+      });
+    });
+    cam3d.matSculpt.opacity = state.opacity;
+    cam3d.matWire.opacity = state.opacity;
+
+    if (p.f2) {
+      cam3d.f2.root.visible = true;
+      applyPoseToFigure(cam3d.f1, p.f1, -0.28);
+      applyPoseToFigure(cam3d.f2, p.f2, 0.28);
+      cam3d.camera.position.z = 3.55;
+    } else {
+      cam3d.f2.root.visible = false;
+      applyPoseToFigure(cam3d.f1, p.f1, 0);
+      cam3d.camera.position.z = 3.05;
+    }
+
+    cam3d.rig.rotation.y = (state.gRotY || 0) * Math.PI / 180;
+    cam3d.rig.scale.x = state.mirror ? -1 : 1;
+    cam3d.renderer.render(cam3d.scene, cam3d.camera);
+  }
+
+  let det3d = null;
+  function renderDetail3D(pose, rotDeg) {
+    const stage = $('#det3dStage');
+    if (!det3d) {
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(stage.clientWidth || 380, 250);
+      stage.insertBefore(renderer.domElement, stage.firstChild);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, (stage.clientWidth || 380) / 250, 0.1, 20);
+      camera.position.set(0, 0.05, 3.0);
+
+      const amb = new THREE.AmbientLight(0xFFFDF8, 0.78);
+      const key = new THREE.DirectionalLight(0xFFF6E5, 1.0);
+      key.position.set(2.5, 3.5, 3.0);
+      const rim = new THREE.DirectionalLight(0xC8A96E, 0.65);
+      rim.position.set(-2.5, 1.0, -2.0);
+      scene.add(amb, key, rim);
+
+      const mat = new THREE.MeshStandardMaterial({ color: 0xEAE2D3, roughness: 0.38, metalness: 0.06 });
+      const f1 = createSculptedFigure(mat);
+      const f2 = createSculptedFigure(mat);
+      const rig = new THREE.Group();
+      rig.add(f1.root, f2.root);
+      scene.add(rig);
+      det3d = { renderer, scene, camera, f1, f2, rig };
+    }
+
+    if (pose.f2) {
+      det3d.f2.root.visible = true;
+      applyPoseToFigure(det3d.f1, pose.f1, -0.28);
+      applyPoseToFigure(det3d.f2, pose.f2, 0.28);
+      det3d.camera.position.z = 3.45;
+    } else {
+      det3d.f2.root.visible = false;
+      applyPoseToFigure(det3d.f1, pose.f1, 0);
+      det3d.camera.position.z = 2.95;
+    }
+    det3d.rig.rotation.y = rotDeg * Math.PI / 180;
+    det3d.renderer.render(det3d.scene, det3d.camera);
+  }
+
+  /* ============================================================================
+     5. APP STATE, FILTERS, CAMERA, LOOK EDITOR & ONBOARDING
+     ============================================================================ */
   const LOOKS = [
     { id:'orig', name:'Originál', cat:'All', filter:'none' },
     { id:'golden', name:'Golden Hour', cat:'Warm', filter:'sepia(0.32) saturate(1.35) brightness(1.05) hue-rotate(-8deg)' },
     { id:'honey', name:'Honey', cat:'Warm', filter:'sepia(0.24) saturate(1.25) contrast(1.04) brightness(1.04)' },
     { id:'peach', name:'Peach', cat:'Warm', filter:'sepia(0.18) saturate(1.2) hue-rotate(-14deg) brightness(1.06)' },
-    { id:'terracotta', name:'Terracotta', cat:'Warm', filter:'sepia(0.4) saturate(1.25) contrast(1.08)' },
     { id:'cleangirl', name:'Clean Girl', cat:'Clean', filter:'brightness(1.07) contrast(1.04) saturate(1.08)' },
     { id:'crisp', name:'Crisp Day', cat:'Clean', filter:'contrast(1.12) saturate(1.1) brightness(1.03)' },
-    { id:'soft', name:'Soft Skin', cat:'Clean', filter:'brightness(1.06) contrast(0.96) saturate(1.05)' },
     { id:'film400', name:'Film 400', cat:'Film', filter:'contrast(1.12) saturate(0.86) sepia(0.16) brightness(1.02)' },
     { id:'kodak', name:'Kodak Gold', cat:'Film', filter:'sepia(0.28) saturate(1.22) contrast(1.08)' },
     { id:'portra', name:'Portra', cat:'Film', filter:'sepia(0.14) saturate(0.95) brightness(1.05) contrast(1.03)' },
     { id:'moody', name:'Moody', cat:'Moody', filter:'contrast(1.22) saturate(0.75) brightness(0.92)' },
-    { id:'espresso', name:'Espresso', cat:'Moody', filter:'sepia(0.35) contrast(1.2) brightness(0.88)' },
     { id:'night', name:'City Night', cat:'Night', filter:'contrast(1.18) saturate(1.25) hue-rotate(8deg) brightness(0.95)' },
-    { id:'neon', name:'Afterhours', cat:'Night', filter:'contrast(1.2) saturate(1.35) hue-rotate(-15deg)' },
     { id:'noir', name:'Noir', cat:'B&W', filter:'grayscale(1) contrast(1.25) brightness(0.96)' },
-    { id:'silver', name:'Silver BW', cat:'B&W', filter:'grayscale(1) contrast(1.08) brightness(1.04)' },
     { id:'leica', name:'Mono Classic', cat:'B&W', filter:'grayscale(1) contrast(1.35) brightness(0.92)' }
   ];
 
-  /* State */
   let state = {
     name: localStorage.getItem('prima.name') || 'Martin',
-    feel: 'Loving it',
+    feel: 'Miluju to',
     hard: ['Ruce'],
     moment: 'all',
     photog: 'Partner',
     cat: 'all',
-    curPose: 'kapsy',
-    guideMode: 'ghost',
+    search: '',
+    limit: 24,
+    curPose: 'pose_1',
+    guideMode: 'sculpt',
     mirror: false,
-    opacity: 0.75,
+    opacity: 0.82,
     zoom: 1,
     ratio45: false,
     ringColor: 'none',
     timer: 0,
     autoShutter: false,
     hudStep: 0,
-    detRot: 20,
+    detRot: 18,
     openPoseId: null,
-    favs: JSON.parse(localStorage.getItem('prima.favs') || '["kapsy","vlasy","koleno2"]'),
+    favs: JSON.parse(localStorage.getItem('prima.favs') || '["pose_1","pose_2","pose_8"]'),
     feed: JSON.parse(localStorage.getItem('prima.feed') || '[]'),
-    gx: 0, gy: 0, gscale: 1,
+    gx: 0, gy: 0, gscale: 1, gRotY: 0,
     rawShot: null,
     activeLook: 'golden',
     lookCat: 'All',
@@ -854,75 +1200,45 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     toast.t = setTimeout(() => t.classList.remove('on'), 2200);
   }
 
-  /* ---------- 3D Shaded Mannequin Renderer ---------- */
-  function rotY(p, cx, th) {
-    const s = Math.sin(th), c = Math.cos(th), dx = p[0] - cx;
-    return [cx + dx * c + p[2] * s, p[1], -dx * s + p[2] * c];
-  }
-  function proj(f, deg, tilt = 8) {
-    const th = deg * Math.PI / 180, ph = tilt * Math.PI / 180, g = {};
-    const cxF = (f.pl[0] + f.pr[0]) / 2, ry = (f.ry || 0) * Math.PI / 180;
-    J.forEach(k => {
-      const p = rotY(rotY(f[k], cxF, ry), 50, th), dy = p[1] - 80;
-      g[k] = [p[0], 80 + dy * Math.cos(ph) - p[2] * Math.sin(ph), dy * Math.sin(ph) + p[2] * Math.cos(ph)];
-    });
-    return g;
-  }
-  function renderMannequinSVG(figs, deg = 0, outline = false) {
-    const cls = outline ? 'mq-outline' : 'mq-body';
-    const body = figs.map(f => {
-      const g = proj(f, deg, 6);
-      const hip = [(g.pl[0]+g.pr[0])/2, (g.pl[1]+g.pr[1])/2];
-      const segs = SEG.map(s => [g[s[0]], g[s[1]]]);
-      segs.push([g.n, hip], [[g.h[0], g.h[1]+7], g.n]);
-      let out = `<polygon class="${cls}" points="${[g.sl,g.sr,g.pr,g.pl].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
-      segs.forEach(q => {
-        out += `<line class="${cls}" style="stroke-width:${outline ? 2 : 7.5}" x1="${q[0][0].toFixed(1)}" y1="${q[0][1].toFixed(1)}" x2="${q[1][0].toFixed(1)}" y2="${q[1][1].toFixed(1)}"/>`;
-      });
-      out += `<circle class="${cls}" cx="${g.h[0].toFixed(1)}" cy="${g.h[1].toFixed(1)}" r="7.5"/>`;
-      if (!outline) {
-        ['sl','sr','el','er','kl','kr'].forEach(j => {
-          out += `<circle class="mq-joint" cx="${g[j][0].toFixed(1)}" cy="${g[j][1].toFixed(1)}" r="2.6"/>`;
-        });
-      }
-      return out;
-    }).join('');
-    return `<svg viewBox="0 0 100 160" style="overflow:visible" aria-hidden="true">${body}</svg>`;
-  }
-
-  /* ---------- Render Ideas Tab ---------- */
+  /* Render Ideas Tab */
   function renderIdeas() {
-    const mObj = MOMENTS.find(m => m.id === state.moment) || MOMENTS[0];
-    $('#userPlanPill').textContent = mObj.id === 'all' ? `${state.name} · Vše` : `${state.name} · ${mObj.title}`;
-
-    const heroPose = byId(mObj.pose);
+    const heroPose = POSES[0];
     $('#dailyHero').innerHTML = `
       <div class="hero-banner">
-        <div class="mannequin-box">${renderMannequinSVG(heroPose.figs, 15)}</div>
+        <div class="mannequin-box"><img src="${getPoseThumb(heroPose)}" alt="${heroPose.name}"></div>
         <div>
-          <span style="font-size:11.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Doporučeno pro tebe</span>
-          <h2 style="font-size:24px;margin:2px 0 4px">${heroPose.name}</h2>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:10px">${heroPose.desc}</p>
-          <button class="btn-primary" style="padding:10px 16px;font-size:13.5px;width:auto" data-try="${heroPose.id}">Otevřít v kameře →</button>
+          <span style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">3D Socha dne</span>
+          <h2 style="font-size:23px;margin:2px 0 4px">${heroPose.name}</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">${heroPose.desc}</p>
+          <button class="btn-primary" style="padding:9px 15px;font-size:13px;width:auto" data-try="${heroPose.id}">Otevřít v 3D kameře →</button>
         </div>
       </div>
     `;
 
-    const cats = [['all','Vše'],['solo','Sólo'],['par','Pár'],['pohyb','V pohybu'],['sed','Vsedě']];
+    const cats = [
+      ['all', `Vše (${POSES.length})`],
+      ['solo', 'Sólo'],
+      ['par', 'Pár'],
+      ['pohyb', 'V pohybu'],
+      ['sed', 'Vsedě'],
+      ['selfie', 'Selfie']
+    ];
     $('#catChips').innerHTML = cats.map(c => `<button class="chip ${state.cat===c[0]?'active':''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
 
+    const q = state.search.trim().toLowerCase();
     const filtered = POSES.filter(p => {
       const catOk = state.cat === 'all' || p.cat === state.cat;
-      const momOk = state.moment === 'all' || p.moment === state.moment || state.cat !== 'all';
-      return catOk && momOk;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      return catOk && qOk;
     });
 
-    $('#poseGrid').innerHTML = filtered.map(p => {
+    const visible = filtered.slice(0, state.limit);
+    $('#poseGrid').innerHTML = visible.map(p => {
       const isFav = state.favs.includes(p.id);
       return `
         <article class="pose-card">
           <button class="pose-card-btn" data-open="${p.id}">
-            <div class="pose-art">${renderMannequinSVG(p.figs, 12)}</div>
+            <div class="pose-art"><img src="${getPoseThumb(p)}" alt="${p.name}" loading="lazy"></div>
             <div class="pose-meta">
               <h3>${p.name}</h3>
               <span>${p.cat === 'par' ? 'Pár' : 'Sólo'} · ${p.tip.f}</span>
@@ -932,18 +1248,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         </article>
       `;
     }).join('');
+
+    $('#loadMoreWrap').innerHTML = visible.length < filtered.length
+      ? `<button class="btn-sec" id="btnLoadMore">Načíst další 3D pózy (${visible.length} z ${filtered.length})</button>`
+      : `<span style="font-size:12px;color:var(--muted)">Zobrazeno všech ${filtered.length} vymodelovaných 3D póz</span>`;
   }
 
-  /* ---------- Pose Detail Sheet ---------- */
+  /* Pose Detail Sheet */
   function openDetail(id) {
     const p = byId(id);
     state.openPoseId = id;
-    state.detRot = 20;
-    $('#detRot').value = 20;
+    state.detRot = 18;
+    $('#detRot').value = 18;
     $('#detTags').textContent = `${p.cat === 'par' ? 'PÁR' : 'SÓLO'} · ${p.tip.f}`;
     $('#detTitle').textContent = p.name;
     $('#detDesc').textContent = p.desc;
-    $('#detArt').innerHTML = renderMannequinSVG(p.figs, state.detRot);
     $('#detSteps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
     $('#detSpecs').innerHTML = `
       <div class="spec-row"><span style="color:var(--muted)">Výška</span><b>${p.tip.h}</b></div>
@@ -953,22 +1272,31 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     `;
     $('#btnDetFav').textContent = state.favs.includes(id) ? 'Uloženo ♥' : 'Uložit pózu';
     $('#detailModal').hidden = false;
+    setTimeout(() => renderDetail3D(p, state.detRot), 20);
   }
 
-  /* ---------- Real Live Camera & Studio ---------- */
-  let mediaStream = null;
-  let facingMode = 'environment';
-  let uploadedSpotImg = null;
-  let autoInterval = null;
-  let scoreVal = 42;
+  /* Drag to spin 360 in Detail Modal */
+  (function initDetailSpin() {
+    const st = $('#det3dStage');
+    let down = false, sx = 0, sr = 0;
+    st.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sr = state.detRot; st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointermove', e => {
+      if (!down || !state.openPoseId) return;
+      state.detRot = Math.round(sr + (e.clientX - sx) * 0.8);
+      $('#detRot').value = ((state.detRot + 180) % 360) - 180;
+      renderDetail3D(byId(state.openPoseId), state.detRot);
+    });
+    st.addEventListener('pointerup', () => down = false);
+  })();
+
+  /* Live Camera & Studio */
+  let mediaStream = null, facingMode = 'environment', uploadedSpotImg = null, autoInterval = null, scoreVal = 44;
 
   async function startCamera() {
     if (uploadedSpotImg) return;
-    const video = $('#camVideo');
-    const fb = $('#camFallback');
+    const video = $('#camVideo'), fb = $('#camFallback');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      video.hidden = true; fb.hidden = false;
-      return;
+      video.hidden = true; fb.hidden = false; return;
     }
     try {
       if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
@@ -977,20 +1305,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         audio: false
       });
       video.srcObject = mediaStream;
-      video.hidden = false;
-      fb.hidden = true;
+      video.hidden = false; fb.hidden = true;
       video.classList.toggle('mirrored', facingMode === 'user');
     } catch (err) {
-      video.hidden = true;
-      fb.hidden = false;
+      video.hidden = true; fb.hidden = false;
     }
   }
 
   function stopCamera() {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(t => t.stop());
-      mediaStream = null;
-    }
+    if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
   }
 
   function updateStudioUI() {
@@ -1003,30 +1326,27 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     const box = $('#guideBox');
     box.hidden = state.guideMode === 'off';
-    box.className = 'guide-box ' + (state.guideMode === 'outline' ? 'mq-outline' : 'mq-ghost');
-    box.innerHTML = renderMannequinSVG(p.figs, 0, state.guideMode === 'outline');
-    box.style.opacity = state.opacity;
-    box.style.transform = `translate(${state.gx}px, ${state.gy}px) scale(${state.gscale * (state.mirror ? -1 : 1)}, ${state.gscale})`;
+    box.style.transform = `translate(${state.gx}px, ${state.gy}px) scale(${state.gscale})`;
+    if (!box.hidden) renderCamera3D();
 
     $('#camVideo').style.transform = `${facingMode === 'user' ? 'scaleX(-1) ' : ''}scale(${state.zoom})`;
     $('#vfWrap').classList.toggle('ratio-45', state.ratio45);
     $('#btnRatio').textContent = state.ratio45 ? '4:5' : '3:4';
 
-    if (state.ringColor === 'none') {
-      $('#vfWrap').classList.remove('ring-light');
-    } else {
+    if (state.ringColor === 'none') $('#vfWrap').classList.remove('ring-light');
+    else {
       $('#vfWrap').classList.add('ring-light');
       $('#vfWrap').style.setProperty('--ring-color', state.ringColor);
     }
 
-    $('#poseStrip').innerHTML = POSES.map(item => `
+    $('#poseStrip').innerHTML = POSES.slice(0, 24).map(item => `
       <button class="strip-item ${item.id === state.curPose ? 'active' : ''}" data-pick="${item.id}" title="${item.name}">
-        ${renderMannequinSVG(item.figs, 0)}
+        <img src="${getPoseThumb(item)}" alt="${item.name}">
       </button>
     `).join('');
   }
 
-  /* Drag & Pinch Gesture on Guide */
+  /* Drag, Pinch & Rotate 3D Model in Viewfinder */
   (function initGuideGestures() {
     const layer = $('#guideLayer');
     let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
@@ -1066,22 +1386,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     });
   })();
 
-  /* Live Coach & Auto-Shutter Simulation */
   function setScoreUI(val) {
     scoreVal = Math.max(25, Math.min(96, Math.round(val)));
     $('#scoreVal').textContent = scoreVal;
     const ring = $('#scoreRing');
     ring.style.strokeDashoffset = (144.5 * (1 - scoreVal / 100)).toFixed(1);
-    if (scoreVal >= 88) {
-      ring.style.stroke = '#22C55E';
-      $('#coachText').textContent = 'Perfektní — nehýbej se!';
-    } else if (scoreVal >= 68) {
-      ring.style.stroke = '#F59E0B';
-      $('#coachText').textContent = 'Skvělé, ještě lehce uprav ramena';
-    } else {
-      ring.style.stroke = '#F59E0B';
-      $('#coachText').textContent = 'Zarovnej postavu s manekýnem';
-    }
+    if (scoreVal >= 88) { ring.style.stroke = '#22C55E'; $('#coachText').textContent = 'Perfektní — nehýbej se!'; }
+    else if (scoreVal >= 68) { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Skvělé, ještě lehce uprav ramena'; }
+    else { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Zarovnej postavu s 3D modelem'; }
   }
 
   function toggleAutoShutter() {
@@ -1090,25 +1402,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     $('#autoIco').style.background = state.autoShutter ? 'var(--green)' : 'var(--surface)';
     $('#autoIco').style.color = state.autoShutter ? '#fff' : 'inherit';
     if (state.autoShutter) {
-      toast('Auto spoušť aktivní – srovnej se s vodítkem');
-      setScoreUI(45);
+      toast('Auto spoušť aktivní – srovnej se s 3D modelem');
+      setScoreUI(46);
       let hold = 0;
       autoInterval = setInterval(() => {
         if (scoreVal < 93) setScoreUI(scoreVal + Math.random() * 8 - 1);
         else if (++hold >= 4) {
-          clearInterval(autoInterval);
-          state.autoShutter = false;
-          $('#autoLbl').textContent = 'Auto';
-          $('#autoIco').style.background = 'var(--surface)';
+          clearInterval(autoInterval); state.autoShutter = false;
+          $('#autoLbl').textContent = 'Auto'; $('#autoIco').style.background = 'var(--surface)';
           takePhoto();
         }
       }, 220);
-    } else {
-      clearInterval(autoInterval);
-    }
+    } else clearInterval(autoInterval);
   }
 
-  /* Capture Photo -> Open Look Editor */
   function takePhoto() {
     const fl = $('#flashEl');
     fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
@@ -1136,30 +1443,23 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
 
     if (state.ringColor !== 'none') {
-      ctx.strokeStyle = state.ringColor;
-      ctx.lineWidth = 28;
+      ctx.strokeStyle = state.ringColor; ctx.lineWidth = 28;
       ctx.strokeRect(14, 14, c.width - 28, c.height - 28);
     }
-
     state.rawShot = c.toDataURL('image/jpeg', 0.9);
     openLookEditor();
   }
 
-  /* ---------- Post-Capture Look Editor ("Pick your light") ---------- */
+  /* Look Editor */
   function openLookEditor() {
-    state.activeLook = 'golden';
-    state.lookCat = 'All';
-    state.lookStrength = 100;
-    $('#lookIntensity').value = 100;
-    $('#lookImg').src = state.rawShot;
-    renderLookEditor();
-    $('#lookModal').hidden = false;
+    state.activeLook = 'golden'; state.lookCat = 'All'; state.lookStrength = 100;
+    $('#lookIntensity').value = 100; $('#lookImg').src = state.rawShot;
+    renderLookEditor(); $('#lookModal').hidden = false;
   }
 
   function renderLookEditor() {
     const cats = ['All','Warm','Clean','Film','Moody','Night','B&W'];
     $('#lookCats').innerHTML = cats.map(c => `<button class="${state.lookCat===c?'active':''}" data-lcat="${c}">${c}</button>`).join('');
-
     const list = LOOKS.filter(l => state.lookCat === 'All' || l.cat === state.lookCat);
     $('#lookThumbs').innerHTML = list.map(l => `
       <button class="l-thumb ${state.activeLook===l.id?'active':''}" data-lookid="${l.id}">
@@ -1167,7 +1467,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <span>${l.name}</span>
       </button>
     `).join('');
-
     const cur = LOOKS.find(l => l.id === state.activeLook) || LOOKS[0];
     $('#lookNameTag').textContent = cur.name;
     $('#lookImg').style.filter = cur.filter;
@@ -1178,172 +1477,108 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     const cur = LOOKS.find(l => l.id === state.activeLook) || LOOKS[0];
     const img = $('#lookImg');
     const c = document.createElement('canvas');
-    c.width = img.naturalWidth || 720;
-    c.height = img.naturalHeight || 960;
+    c.width = img.naturalWidth || 720; c.height = img.naturalHeight || 960;
     const ctx = c.getContext('2d');
     if ('filter' in ctx && cur.filter !== 'none') ctx.filter = cur.filter;
     ctx.drawImage(img, 0, 0, c.width, c.height);
 
-    state.feed.unshift({
-      url: c.toDataURL('image/jpeg', 0.85),
-      pose: byId(state.curPose).name,
-      look: cur.name,
-      at: new Date().toLocaleTimeString('cs-CZ', { hour:'2-digit', minute:'2-digit' })
-    });
-    saveState();
-    $('#lookModal').hidden = true;
-    renderProfile();
+    state.feed.unshift({ url: c.toDataURL('image/jpeg', 0.85), pose: byId(state.curPose).name });
+    saveState(); $('#lookModal').hidden = true; renderProfile();
     toast('Uloženo do tvého feedu ✨');
   }
 
-  /* ---------- Profile & Feed ---------- */
+  /* Profile */
   function renderProfile() {
     $('#profName').textContent = state.name;
-    $('#profAv').innerHTML = renderMannequinSVG(byId(state.curPose).figs, 15);
+    $('#profAv').innerHTML = `<img src="${getPoseThumb(byId(state.curPose))}" alt="Avatar">`;
     $('#profStats').innerHTML = `
       <div><b>${state.feed.length}</b><span>snímků</span></div>
       <div><b>${state.favs.length}</b><span>oblíbených</span></div>
-      <div><b>${POSES.length}</b><span>póz</span></div>
+      <div><b>${POSES.length}</b><span>3D póz</span></div>
     `;
     const favPoses = POSES.filter(p => state.favs.includes(p.id));
     $('#savedStrip').innerHTML = favPoses.length
-      ? favPoses.map(p => `<button class="strip-item" data-open="${p.id}">${renderMannequinSVG(p.figs, 10)}</button>`).join('')
+      ? favPoses.map(p => `<button class="strip-item" data-open="${p.id}"><img src="${getPoseThumb(p)}" alt="${p.name}"></button>`).join('')
       : '<p style="color:var(--muted);font-size:13px">Zatím nemáš uložené pózy.</p>';
 
     $('#feedGrid').innerHTML = state.feed.length
       ? state.feed.map(f => `<div class="feed-item"><img src="${f.url}" alt="${f.pose}"></div>`).join('')
-      : '<div style="grid-column:1/-1;background:var(--surface);padding:24px;border-radius:18px;text-align:center;color:var(--muted);font-size:13.5px">Tvůj feed je zatím prázdný. Vyfoť první snímek v záložce Kamera!</div>';
+      : '<div style="grid-column:1/-1;background:var(--surface);padding:24px;border-radius:18px;text-align:center;color:var(--muted);font-size:13.5px">Tvůj feed je zatím prázdný. Vyfoť první snímek v záložce 3D Kamera!</div>';
   }
 
-  /* ---------- Personalized Onboarding Flow ---------- */
+  /* Onboarding */
   let obStep = 0;
-  function openOnboarding() {
-    obStep = 0;
-    renderOnboarding();
-    $('#obWrap').hidden = false;
-  }
-  function closeOnboarding() {
-    $('#obWrap').hidden = true;
-    localStorage.setItem('prima.obDone', '1');
-    renderIdeas();
-    renderProfile();
-  }
+  function openOnboarding() { obStep = 0; renderOnboarding(); $('#obWrap').hidden = false; }
+  function closeOnboarding() { $('#obWrap').hidden = true; localStorage.setItem('prima.obDone', '1'); renderIdeas(); renderProfile(); }
   function renderOnboarding() {
-    const pct = Math.round(((obStep + 1) / 6) * 100);
-    $('#obProgBar').style.width = pct + '%';
+    $('#obProgBar').style.width = Math.round(((obStep + 1) / 5) * 100) + '%';
     const b = $('#obBody');
-
     if (obStep === 0) {
       b.innerHTML = `
         <div style="text-align:center;margin:auto 0">
-          <div style="width:150px;height:200px;margin:0 auto 18px;background:radial-gradient(circle,#FFF,#E8DFCE);border-radius:999px 999px 24px 24px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
-            ${renderMannequinSVG(byId('vlasy').figs, 18)}
+          <div style="width:160px;height:210px;margin:0 auto 18px;background:radial-gradient(circle,#FFF,#E8DFCE);border-radius:999px 999px 24px 24px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
+            <img src="${getPoseThumb(POSES[1])}" style="height:88%" alt="3D Socha">
           </div>
           <h1 class="ob-title">Už nikdy <em>strnulý</em> na fotkách.</h1>
-          <p class="ob-sub">Vyber pózu. Srovnej se s 3D manekýnem. Získej perfektní záběr.</p>
+          <p class="ob-sub">104 vymodelovaných 3D póz přímo v živém hledáčku kamery.</p>
         </div>
         <button class="btn-primary" id="obNext">Začít →</button>
       `;
     } else if (obStep === 1) {
-      const opts = [
-        ['😬','Nervózní','Nikdy nevím, co dělat'],
-        ['🗿','Strnulý','Pořád stejná póza'],
-        ['🙂','Ujde to','Ale chci lepší fotky'],
-        ['🤩','Miluju to','Dej mi nové nápady']
-      ];
+      const opts = [['😬','Nervózní','Nikdy nevím, co dělat'],['🗿','Strnulý','Pořád stejná póza'],['🙂','Ujde to','Chci přirozenější fotky'],['🤩','Miluju to','Dej mi 100+ nápadů']];
       b.innerHTML = `
-        <div>
-          <h1 class="ob-title">Jak se cítíš při <em>focení</em>?</h1>
-          <p class="ob-sub">Jedno klepnutí. Upřímně.</p>
-          <div class="feel-grid">
-            ${opts.map(o => `<button class="feel-card ${state.feel===o[1]?'active':''}" data-feel="${o[1]}"><div class="feel-emoji">${o[0]}</div><b>${o[1]}</b><span>${o[2]}</span></button>`).join('')}
-          </div>
-        </div>
+        <div><h1 class="ob-title">Jak se cítíš při <em>focení</em>?</h1><p class="ob-sub">Jedno klepnutí. Upřímně.</p>
+        <div class="feel-grid">${opts.map(o => `<button class="feel-card ${state.feel===o[1]?'active':''}" data-feel="${o[1]}"><div class="feel-emoji">${o[0]}</div><b>${o[1]}</b><span>${o[2]}</span></button>`).join('')}</div></div>
         <button class="btn-primary" id="obNext">Pokračovat →</button>
       `;
     } else if (obStep === 2) {
       const parts = [['🙌','Ruce'],['😊','Výraz a úsměv'],['📍','Kde stát'],['🌿','Působit přirozeně'],['📣','Navigovat fotografa']];
       b.innerHTML = `
-        <div>
-          <h1 class="ob-title">Co je <em>nejtěžší</em>?</h1>
-          <p class="ob-sub">Vyber vše, co na tebe sedí.</p>
-          <div class="bubbles">
-            ${parts.map(p => `<button class="bubble ${state.hard.includes(p[1])?'active':''}" data-hard="${p[1]}"><span class="em">${p[0]}</span>${p[1]}</button>`).join('')}
-          </div>
-        </div>
+        <div><h1 class="ob-title">Co je <em>nejtěžší</em>?</h1><p class="ob-sub">Vyber vše, co na tebe sedí.</p>
+        <div class="bubbles">${parts.map(p => `<button class="bubble ${state.hard.includes(p[1])?'active':''}" data-hard="${p[1]}"><span class="em">${p[0]}</span>${p[1]}</button>`).join('')}</div></div>
         <button class="btn-primary" id="obNext">Pokračovat →</button>
       `;
     } else if (obStep === 3) {
-      b.innerHTML = `
-        <div>
-          <h1 class="ob-title">Jaká je tvá další <em>příležitost</em>?</h1>
-          <p class="ob-sub">Posuň kartičky a vyber téma plánu.</p>
-          <div class="moment-track">
-            ${MOMENTS.filter(m=>m.id!=='all').map(m => `
-              <div class="moment-card ${state.moment===m.id?'active':''}" data-mom="${m.id}">
-                <span class="moment-pill">${m.badge}</span>
-                <div class="moment-art">${renderMannequinSVG(byId(m.pose).figs, 15)}</div>
-                <div><h3>${m.title}</h3><p>${m.sub}</p></div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <button class="btn-primary" id="obNext">Pokračovat →</button>
-      `;
-    } else if (obStep === 4) {
       const who = [['🤳','Já sám'],['🥰','Partner'],['🧑‍🤝‍🧑','Kamarád'],['📱','Stativ']];
       b.innerHTML = `
-        <div>
-          <h1 class="ob-title">Kdo tě obvykle <em>fotí</em>?</h1>
-          <p class="ob-sub">Přizpůsobíme tomu tipy pro kameru.</p>
-          <div class="polaroids">
-            ${who.map(w => `<button class="polaroid ${state.photog===w[1]?'active':''}" data-who="${w[1]}"><div class="pol-box">${w[0]}</div><b>${w[1]}</b></button>`).join('')}
-          </div>
-        </div>
+        <div><h1 class="ob-title">Kdo tě obvykle <em>fotí</em>?</h1><p class="ob-sub">Přizpůsobíme tomu tipy pro kameru.</p>
+        <div class="polaroids">${who.map(w => `<button class="polaroid ${state.photog===w[1]?'active':''}" data-who="${w[1]}"><div class="pol-box">${w[0]}</div><b>${w[1]}</b></button>`).join('')}</div></div>
         <button class="btn-primary" id="obNext">Pokračovat →</button>
       `;
     } else {
-      const mObj = MOMENTS.find(m => m.id === state.moment) || MOMENTS[1];
       b.innerHTML = `
-        <div>
-          <h1 class="ob-title">Jak ti máme <em>říkat</em>?</h1>
-          <input type="text" class="name-input" id="obNameInp" value="${state.name}" placeholder="Tvé jméno">
-          <p class="ob-sub" style="margin-bottom:12px">Tvůj plán póz je připravený:</p>
-          <div class="plan-grid">
-            <div class="plan-tile">📅<small>Téma</small><b>${mObj.title}</b></div>
-            <div class="plan-tile">📸<small>Fotograf</small><b>${state.photog}</b></div>
-            <div class="plan-tile">🎯<small>Zaměření</small><b>${state.hard[0] || 'Přirozenost'}</b></div>
-            <div class="plan-tile">✨<small>Knihovna</small><b>${POSES.length} póz</b></div>
-          </div>
-        </div>
-        <button class="btn-primary" id="obFinish">Spustit moji první pózu →</button>
+        <div><h1 class="ob-title">Jak ti máme <em>říkat</em>?</h1>
+        <input type="text" class="name-input" id="obNameInp" value="${state.name}" placeholder="Tvé jméno">
+        <div class="plan-grid">
+          <div class="plan-tile">🗿<small>3D Modely</small><b>${POSES.length} póz</b></div>
+          <div class="plan-tile">📸<small>Fotograf</small><b>${state.photog}</b></div>
+          <div class="plan-tile">🎯<small>Zaměření</small><b>${state.hard[0] || 'Přirozenost'}</b></div>
+          <div class="plan-tile">✨<small>Režim</small><b>3D Socha + AR</b></div>
+        </div></div>
+        <button class="btn-primary" id="obFinish">Spustit moji první 3D pózu →</button>
       `;
     }
   }
 
-  /* ---------- Navigation & Global Events ---------- */
+  /* Navigation & Events */
   function switchTab(tab) {
     ['napady','kamera','profil'].forEach(t => {
       $('#view-' + t).hidden = t !== tab;
       document.querySelector(`[data-tab="${t}"]`).classList.toggle('active', t === tab);
     });
-    if (tab === 'kamera') {
-      startCamera();
-      updateStudioUI();
-    } else {
-      stopCamera();
-      clearInterval(autoInterval);
-    }
+    if (tab === 'kamera') { startCamera(); updateStudioUI(); }
+    else { stopCamera(); clearInterval(autoInterval); }
     if (tab === 'profil') renderProfile();
     window.scrollTo(0, 0);
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('button, [data-mom], [data-open], [data-fav], [data-try], [data-cat], [data-pick], [data-tab]');
+    const t = e.target.closest('button, [data-open], [data-fav], [data-try], [data-cat], [data-pick], [data-tab]');
     if (!t) return;
 
     if (t.dataset.tab) switchTab(t.dataset.tab);
-    else if (t.dataset.cat) { state.cat = t.dataset.cat; renderIdeas(); }
+    else if (t.dataset.cat) { state.cat = t.dataset.cat; state.limit = 24; renderIdeas(); }
+    else if (t.id === 'btnLoadMore') { state.limit += 24; renderIdeas(); }
     else if (t.dataset.open) openDetail(t.dataset.open);
     else if (t.dataset.fav) {
       const id = t.dataset.fav;
@@ -1356,21 +1591,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       $('#detailModal').hidden = true;
       switchTab('kamera');
     }
-    else if (t.dataset.pick) {
-      state.curPose = t.dataset.pick;
-      state.hudStep = 0;
-      updateStudioUI();
-    }
+    else if (t.dataset.pick) { state.curPose = t.dataset.pick; state.hudStep = 0; updateStudioUI(); }
     else if (t.dataset.mode) {
       state.guideMode = t.dataset.mode;
       document.querySelectorAll('#modeSeg [data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === state.guideMode));
       updateStudioUI();
     }
-    else if (t.dataset.flip) {
-      state.mirror = !state.mirror;
-      t.classList.toggle('active', state.mirror);
-      updateStudioUI();
-    }
+    else if (t.dataset.flip) { state.mirror = !state.mirror; t.classList.toggle('active', state.mirror); updateStudioUI(); }
     else if (t.dataset.zoom) {
       state.zoom = +t.dataset.zoom;
       document.querySelectorAll('.z-btn[data-zoom]').forEach(b => b.classList.toggle('active', +b.dataset.zoom === state.zoom));
@@ -1389,34 +1616,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       state.hard = state.hard.includes(h) ? state.hard.filter(x => x !== h) : [...state.hard, h];
       renderOnboarding();
     }
-    else if (t.dataset.mom) { state.moment = t.dataset.mom; renderOnboarding(); }
     else if (t.dataset.who) { state.photog = t.dataset.who; renderOnboarding(); }
     else if (t.id === 'obNext') { obStep++; renderOnboarding(); }
     else if (t.id === 'obBack') { if (obStep > 0) { obStep--; renderOnboarding(); } }
-    else if (t.id === 'obSkip') { closeOnboarding(); }
+    else if (t.id === 'obSkip') closeOnboarding();
     else if (t.id === 'obFinish') {
       const inp = $('#obNameInp');
       if (inp && inp.value.trim()) state.name = inp.value.trim();
-      saveState();
-      closeOnboarding();
-      const mObj = MOMENTS.find(m => m.id === state.moment);
-      if (mObj) state.curPose = mObj.pose;
-      switchTab('kamera');
+      saveState(); closeOnboarding(); switchTab('kamera');
     }
   });
 
+  $('#searchInp').addEventListener('input', e => { state.search = e.target.value; state.limit = 24; renderIdeas(); });
   $('#btnOpenOb').addEventListener('click', openOnboarding);
   $('#btnCloseDetail').addEventListener('click', () => $('#detailModal').hidden = true);
   $('#detRot').addEventListener('input', e => {
     state.detRot = +e.target.value;
-    if (state.openPoseId) $('#detArt').innerHTML = renderMannequinSVG(byId(state.openPoseId).figs, state.detRot);
+    if (state.openPoseId) renderDetail3D(byId(state.openPoseId), state.detRot);
   });
   $('#btnTryPose').addEventListener('click', () => {
-    if (state.openPoseId) {
-      state.curPose = state.openPoseId;
-      $('#detailModal').hidden = true;
-      switchTab('kamera');
-    }
+    if (state.openPoseId) { state.curPose = state.openPoseId; $('#detailModal').hidden = true; switchTab('kamera'); }
   });
   $('#btnDetFav').addEventListener('click', () => {
     const id = state.openPoseId; if (!id) return;
@@ -1425,14 +1644,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     $('#btnDetFav').textContent = state.favs.includes(id) ? 'Uloženo ♥' : 'Uložit pózu';
   });
 
-  /* Studio Controls */
   $('#hudStepNext').addEventListener('click', () => { state.hudStep++; updateStudioUI(); });
   $('#opRange').addEventListener('input', e => { state.opacity = e.target.value / 100; updateStudioUI(); });
   $('#btnRatio').addEventListener('click', () => { state.ratio45 = !state.ratio45; updateStudioUI(); });
   $('#btnSwitchCam').addEventListener('click', () => {
     facingMode = facingMode === 'environment' ? 'user' : 'environment';
-    uploadedSpotImg = null; $('#camPhoto').hidden = true;
-    startCamera();
+    uploadedSpotImg = null; $('#camPhoto').hidden = true; startCamera();
   });
   $('#btnRetryCam').addEventListener('click', startCamera);
   $('#btnAutoShutter').addEventListener('click', toggleAutoShutter);
@@ -1442,8 +1659,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   });
   $('#btnShutter').addEventListener('click', () => {
     if (!state.timer) { takePhoto(); return; }
-    let left = state.timer;
-    toast(`Samospoušť: ${left} s`);
+    let left = state.timer; toast(`Samospoušť: ${left} s`);
     const iv = setInterval(() => {
       left--;
       if (left <= 0) { clearInterval(iv); takePhoto(); }
@@ -1451,21 +1667,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }, 1000);
   });
   $('#uploadSpot').addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
+    const file = e.target.files && e.target.files[0]; if (!file) return;
     const url = URL.createObjectURL(file);
     const im = new Image();
     im.onload = () => {
-      uploadedSpotImg = im;
-      stopCamera();
+      uploadedSpotImg = im; stopCamera();
       $('#camVideo').hidden = true; $('#camFallback').hidden = true;
       $('#camPhoto').src = url; $('#camPhoto').hidden = false;
-      toast('Scéna nahrána – vyber pózu do místa');
+      toast('Scéna nahrána – vyber 3D pózu do místa');
     };
     im.src = url;
   });
 
-  /* Look Editor Events */
   $('#btnCloseLook').addEventListener('click', () => $('#lookModal').hidden = true);
   $('#lookIntensity').addEventListener('input', e => { state.lookStrength = +e.target.value; renderLookEditor(); });
   const cmp = $('#btnCompare');
@@ -1474,9 +1687,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   cmp.addEventListener('pointerleave', () => renderLookEditor());
   $('#btnSaveLook').addEventListener('click', commitLookToFeed);
 
-  /* Init */
   renderIdeas();
-  updateStudioUI();
   renderProfile();
   if (!localStorage.getItem('prima.obDone')) openOnboarding();
 })();
