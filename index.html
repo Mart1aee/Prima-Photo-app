@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Prima">
 <meta name="theme-color" content="#F7F3EC">
-<title>Prima – 3D Pózovač & Kamera</title>
+<title>Prima – Romantický 3D Pózovač & Kamera</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -367,11 +367,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .bubble { width: 128px; height: 128px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 13px; font-weight: 600; }
 .bubble span.em { font-size: 26px; margin-bottom: 6px; }
 .bubble.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-.moment-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 12px 16px; scrollbar-width: none; }
-.moment-card { flex: 0 0 82%; scroll-snap-align: center; background: linear-gradient(160deg, #2D2622 0%, #57493E 55%, #B89B72 100%); color: #fff; border-radius: 26px; padding: 20px; height: 280px; display: flex; flex-direction: column; justify-content: space-between; border: 3px solid transparent; }
-.moment-card.active { border-color: var(--gold); }
-.moment-pill { align-self: flex-start; background: rgba(255,255,255,0.9); color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-.moment-card h3 { font-family: var(--serif); font-size: 30px; margin: 0 0 4px; }
 .polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
 .polaroid { background: var(--surface); padding: 10px 10px 16px; border-radius: 6px; border: 1.5px solid var(--border); text-align: center; }
 .polaroid.active { border-color: var(--ink); }
@@ -416,34 +411,32 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <header class="topbar">
     <span class="brand-logo">Prima</span>
     <div style="display:flex;gap:8px;align-items:center">
-      <span id="poseCountBadge" style="font-size:12px;font-weight:700;background:var(--gold-soft);color:var(--ink);padding:5px 11px;border-radius:999px">104 3D póz</span>
+      <span id="poseCountBadge" style="font-size:12px;font-weight:700;background:var(--gold-soft);color:var(--ink);padding:5px 11px;border-radius:999px">Romantika & Pár · 3D</span>
       <button class="icon-btn" id="btnOpenOb" title="Nastavit plán">✦</button>
     </div>
   </header>
 
-  <!-- VIEW 1: NÁPADY (104 SCULPTED 3D POSES) -->
+  <!-- VIEW 1: NÁPADY -->
   <main id="view-napady" class="sec-pad">
     <div id="dailyHero"></div>
 
-    <!-- Quick Pose & Camera Tips -->
     <details class="tips-card">
       <summary>
-        <span>💡 Rychlé tipy pro pózování a fotoaparát</span>
+        <span>💡 Rychlé tipy pro focení ve dvou i sólo</span>
         <span style="color:var(--gold);font-size:12px">Zobrazit ▾</span>
       </summary>
       <ul class="tips-list">
-        <li><b>Přenes váhu:</b> Opři se o zadní nohu a lehce pokrč jedno koleno, abys nepůsobil strnule.</li>
-        <li><b>Zaměstnej ruce:</b> Dej ruku v bok, uprav si bundu či vlasy nebo drž doplněk, ať ruce jen nevisí.</li>
-        <li><b>Natoč tělo (30–45°):</b> Nestůj čelem přímo do objektivu, mírný úhel dělá mnohem lepší siluetu.</li>
-        <li><b>Uhni pohledem a vrať se:</b> Podívej se na vteřinu mimo objektiv pro uvolnění výrazu a pak zpět.</li>
-        <li><b>Hraj si s úrovněmi:</b> Sedni si na schody, opři se o zeď nebo vykroč směrem ke kameře.</li>
-        <li><b>Světlo a pozadí:</b> Stoupni si čelem k měkkému světlu (okno, stín) a pár kroků od rušného pozadí.</li>
+        <li><b>Přenes váhu:</b> Opři se o zadní nohu a lehce pokrč jedno koleno, ať postoj nepůsobí strnule.</li>
+        <li><b>Zaměstnej ruce:</b> Polož ruku partnerovi na pas, uprav si vlasy nebo bundu.</li>
+        <li><b>Natoč tělo (30–45°):</b> Nestůjte oba rovně čelem do kamery, lehký úhel k sobě vypadá přirozeně.</li>
+        <li><b>Pohled na sebe místo do objektivu:</b> Když se na sebe usmějete nebo podíváte, fotka působí autenticky.</li>
+        <li><b>Měkké světlo a klidné pozadí:</b> Zlatá hodina před západem nebo stín udělají nejlichotivější pleť.</li>
       </ul>
     </details>
 
     <div class="search-bar">
       <span>🔍</span>
-      <input type="search" id="searchInp" placeholder="Hledat pózu (např. kapsy, pár, schody, auto, skok)...">
+      <input type="search" id="searchInp" placeholder="Hledat pózu (objetí, tanec, polibek, rande, procházka, sólo)...">
     </div>
 
     <div class="chips" id="catChips"></div>
@@ -451,7 +444,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <div id="loadMoreWrap" style="margin:18px 0 8px;text-align:center"></div>
   </main>
 
-  <!-- VIEW 2: KAMERA (LIVE 3D STUDIO) -->
+  <!-- VIEW 2: KAMERA -->
   <main id="view-kamera" class="cam-shell" hidden>
     <div class="vf-wrap" id="vfWrap">
       <video id="camVideo" autoplay playsinline muted></video>
@@ -467,7 +460,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="vf-hud-top">
         <div class="hud-step-row">
           <span class="hud-num" id="hudStepNum">1</span>
-          <span class="hud-step-text" id="hudStepText">Přenes váhu na zadní nohu</span>
+          <span class="hud-step-text" id="hudStepText">Postavte se blízko k sobě</span>
           <button class="hud-next" id="hudStepNext">1/3 ›</button>
         </div>
         <div class="hud-cam-tip" id="hudCamTip">📱 Telefon ve výšce hrudníku · drž rovně</div>
@@ -475,20 +468,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
       <!-- Coach Feedback & Live Match Score Ring -->
       <div class="vf-coach-row">
-        <div class="coach-pill" id="coachText">Zarovnej postavu s 3D modelem</div>
+        <div class="coach-pill" id="coachText">Zarovnej postavy s 3D modelem</div>
         <div class="score-badge">
           <svg viewBox="0 0 56 56">
             <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4.5"/>
             <circle id="scoreRing" cx="28" cy="28" r="23" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="90"/>
           </svg>
-          <b id="scoreVal">44</b>
+          <b id="scoreVal">46</b>
         </div>
       </div>
 
       <!-- Real-Time WebGL 3D Sculpted Mannequin Guide -->
       <div class="guide-layer" id="guideLayer">
         <div class="guide-box" id="guideBox"></div>
-        <div class="drag-hint">✥ Přetáhni · dvěma prsty přibliž / otoč 3D</div>
+        <div class="drag-hint">✥ Přetáhni · dvěma prsty přibliž 3D model</div>
       </div>
 
       <!-- Bottom VF Zoom & Opacity -->
@@ -582,7 +575,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="tabbar-in">
     <button class="tab-btn active" data-tab="napady">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-      <span>Nápady (104)</span>
+      <span>Nápady</span>
     </button>
     <button class="tab-btn" data-tab="kamera">
       <svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
@@ -669,8 +662,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
   /* ============================================================================
      1. TRUE 3D SCULPTED ARTICULATED ANATOMY ENGINE (THREE.JS)
-     Vymodelovaná 3D socha z vysoce hladkých organických objemů (hlava, krk,
-     tvarovaný hrudník, pas, boky, ramena, paže, předloktí, dlaně, stehna, lýtka, chodidla)
      ============================================================================ */
   function createSculptedFigure(material) {
     const root = new THREE.Group();
@@ -681,20 +672,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       g.position.y = yOffset;
       parent.add(g);
 
-      // Joint sphere
       const jGeo = new THREE.SphereGeometry(rTop * 1.02, 20, 16);
       jGeo.scale(1, 1, zScale);
-      const jMesh = new THREE.Mesh(jGeo, material);
-      g.add(jMesh);
+      g.add(new THREE.Mesh(jGeo, material));
 
-      // Sculpted tapered muscle cylinder
       const cGeo = new THREE.CylinderGeometry(rTop, rBot, len, 24, 1);
       cGeo.scale(1, 1, zScale);
       const cMesh = new THREE.Mesh(cGeo, material);
       cMesh.position.y = -len / 2;
       g.add(cMesh);
 
-      // End cap
       const eGeo = new THREE.SphereGeometry(rBot * 0.98, 18, 14);
       eGeo.scale(1, 1, zScale);
       const eMesh = new THREE.Mesh(eGeo, material);
@@ -705,7 +692,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       return g;
     }
 
-    // Pelvis / Hips (sculpted anatomical block)
     const pelvis = new THREE.Group();
     pelvis.position.y = 0.05;
     root.add(pelvis);
@@ -713,10 +699,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     const pelGeo = new THREE.SphereGeometry(0.145, 24, 18);
     pelGeo.scale(1.18, 0.82, 0.78);
-    const pelMesh = new THREE.Mesh(pelGeo, material);
-    pelvis.add(pelMesh);
+    pelvis.add(new THREE.Mesh(pelGeo, material));
 
-    // Waist / Lower Torso
     const waist = new THREE.Group();
     waist.position.y = 0.08;
     pelvis.add(waist);
@@ -728,7 +712,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     waistMesh.position.y = 0.11;
     waist.add(waistMesh);
 
-    // Chest / Upper Ribcage
     const chest = new THREE.Group();
     chest.position.y = 0.22;
     waist.add(chest);
@@ -740,7 +723,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     chestMesh.position.y = 0.12;
     chest.add(chestMesh);
 
-    // Neck & Sculpted Head
     const neck = new THREE.Group();
     neck.position.y = 0.28;
     chest.add(neck);
@@ -762,25 +744,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     headMesh.position.y = 0.105;
     head.add(headMesh);
 
-    // Subtle nose bridge for clear 3D facing orientation
     const noseGeo = new THREE.ConeGeometry(0.016, 0.04, 12);
     const noseMesh = new THREE.Mesh(noseGeo, material);
     noseMesh.rotation.x = Math.PI / 2;
     noseMesh.position.set(0, 0.095, 0.102);
     head.add(noseMesh);
 
-    // Left & Right Arms
     const lShoulder = addLimb(chest, 'lShoulder', 0.056, 0.044, 0.27, 0.24, 0.95);
     lShoulder.position.x = 0.205;
     const lElbow = addLimb(lShoulder, 'lElbow', 0.043, 0.032, 0.25, -0.27, 0.92);
-    const lHand = addLimb(lElbow, 'lHand', 0.030, 0.022, 0.11, -0.25, 0.65);
+    addLimb(lElbow, 'lHand', 0.030, 0.022, 0.11, -0.25, 0.65);
 
     const rShoulder = addLimb(chest, 'rShoulder', 0.056, 0.044, 0.27, 0.24, 0.95);
     rShoulder.position.x = -0.205;
     const rElbow = addLimb(rShoulder, 'rElbow', 0.043, 0.032, 0.25, -0.27, 0.92);
-    const rHand = addLimb(rElbow, 'rHand', 0.030, 0.022, 0.11, -0.25, 0.65);
+    addLimb(rElbow, 'rHand', 0.030, 0.022, 0.11, -0.25, 0.65);
 
-    // Left & Right Legs
     const lHip = addLimb(pelvis, 'lHip', 0.082, 0.058, 0.42, -0.04, 0.95);
     lHip.position.x = 0.098;
     const lKnee = addLimb(lHip, 'lKnee', 0.056, 0.038, 0.41, -0.42, 0.92);
@@ -798,12 +777,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     return { root, parts };
   }
 
-  function applyPoseToFigure(figObj, poseData, offsetX = 0) {
+  function applyPoseToFigure(figObj, poseData, defaultX = 0, defaultZ = 0) {
     const p = figObj.parts;
-    // Reset defaults
     Object.values(p).forEach(g => g.rotation.set(0, 0, 0));
-    figObj.root.position.set(offsetX, poseData.rootY || 0, 0);
-    figObj.root.rotation.set(0, poseData.yaw || 0, 0);
+    figObj.root.position.set(
+      poseData.x !== undefined ? poseData.x : defaultX,
+      poseData.rootY || 0,
+      poseData.z !== undefined ? poseData.z : defaultZ
+    );
+    figObj.root.rotation.set(poseData.pitch || 0, poseData.yaw || 0, poseData.roll || 0);
 
     const setR = (name, arr) => {
       if (arr && p[name]) p[name].rotation.set(arr[0] || 0, arr[1] || 0, arr[2] || 0);
@@ -825,147 +807,261 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   }
 
   /* ============================================================================
-     2. GENERATE 104 DISTINCT SCULPTED 3D POSES (SOLO, COUPLE, WALK, SIT, SELFIE)
+     2. CURATED ROMANTIC, COUPLE, DATE NIGHT & AESTHETIC SOLO 3D POSES
+     Žádné náhodné nesmysly — každá póza má promyšlenou kompozici a návod.
      ============================================================================ */
-  const BASE_ARCHETYPES = [
+  const POSES = [
+    /* --- ROMANTIKA & PÁR --- */
     {
-      name: 'Ruce v kapsách (klidný postoj)', cat: 'solo',
-      desc: 'Uvolněný postoj s váhou na zadní noze a rukama v kapsách.',
-      steps: ['Přenes váhu na zadní nohu a přední lehce pokrč.', 'Zasuň ruce do kapes a palce nech volně venku.', 'Natoč ramena o 30° a podívej se lehce mimo objektiv.'],
-      tip: { h: '115 cm (hrudník)', d: '2,5 m', f: '1× (35 mm)', note: 'Foť mírně zespodu pro delší siluetu.' },
-      f1: { yaw: 0.35, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.05], head: [0.05, -0.2, 0.04], lS: [0.1, 0, 0.25], lE: [-0.55, 0, -0.35], rS: [0.1, 0, -0.25], rE: [-0.55, 0, 0.35], lHip: [-0.18, 0, 0.08], lKnee: [0.35, 0, 0], rHip: [0.08, 0, -0.05], rKnee: [0.05, 0, 0] }
+      id: 'rom_objeti_zezadu',
+      name: 'Objetí zezadu u výhledu',
+      cat: 'romantika',
+      desc: 'Klasická romantická póza, kde jeden obejme druhého kolem pasu zezadu.',
+      steps: [
+        'Stoupni si za partnerku/partnera a obejmi ji pevně kolem pasu.',
+        'Opři hlavu jemně o její rameno nebo se podívejte společně do výhledu.',
+        'Partnerka může položit ruce přes tvoje ruce a lehce pokrčit jedno koleno.'
+      ],
+      tip: { h: '135 cm', d: '2,5 m', f: '1× (35 mm)', note: 'Foť mírně z boku, aby byly vidět oba obličeje i výhled.' },
+      f1: { x: -0.05, z: -0.18, yaw: 0.25, chest: [0.06, 0, 0], head: [0.04, 0.12, -0.08], lS: [-0.75, 0.25, 0.28], lE: [-1.25, 0, -0.35], rS: [-0.75, -0.25, -0.28], rE: [-1.25, 0, 0.35], lHip: [0.05, 0, 0.05], lKnee: [0.06, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.06, 0, 0] },
+      f2: { x: 0.04, z: 0.14, yaw: 0.35, pelvis: [0, 0, -0.06], chest: [0, -0.1, 0.05], head: [-0.04, -0.25, 0.08], lS: [-0.45, 0.2, 0.2], lE: [-1.15, 0, -0.45], rS: [-0.45, -0.2, -0.2], rE: [-1.15, 0, 0.45], lHip: [-0.18, 0, 0.08], lKnee: [0.36, 0, 0], rHip: [0.06, 0, -0.04], rKnee: [0.05, 0, 0] }
     },
     {
-      name: 'Ruka ve vlasech', cat: 'solo',
-      desc: 'Přirozený portrét s jemným pohybem ruky ve vlasech.',
-      steps: ['Zvedni pravou ruku a jemně se dotkni vlasů u spánku.', 'Loket otevři do strany, ať vznikne vzdušný prostor.', 'Druhou ruku opři o bok nebo nech volně.'],
-      tip: { h: '150 cm (úroveň očí)', d: '1,8 m', f: '2× (50 mm)', note: 'Hlídaj, aby ruka nezakrývala obličej.' },
-      f1: { yaw: -0.28, pelvis: [0, 0, 0.06], chest: [0, 0.12, -0.04], head: [-0.04, 0.25, -0.06], lS: [0.15, 0, 0.32], lE: [-0.4, 0, -0.45], rS: [-2.35, 0.2, -0.45], rE: [-1.85, 0, 0.3], lHip: [0.06, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.22, 0, -0.08], rKnee: [0.42, 0, 0] }
+      id: 'rom_celo_na_celo',
+      name: 'Čelo na čelo se zavřenýma očima',
+      cat: 'romantika',
+      desc: 'Intimní a velmi přirozený záběr plný emocí bez koukání do kamery.',
+      steps: [
+        'Postavte se těsně čelem k sobě a opřete se jemně čely.',
+        'Jeden položí ruku partnerovi na tvář nebo krk, druhý obejme pas.',
+        'Zavřete oči nebo se na sebe tiše usmějte.'
+      ],
+      tip: { h: '145 cm (úroveň očí)', d: '1,6 m', f: '2× (50 mm)', note: 'Portrétní přiblížení 2× krásně rozmaže pozadí.' },
+      f1: { x: -0.21, z: 0, yaw: 1.35, chest: [0.06, 0, 0], head: [0.12, -0.15, 0.04], lS: [-0.65, 0.25, 0.2], lE: [-1.1, 0, -0.35], rS: [-0.85, -0.2, -0.25], rE: [-1.2, 0, 0.3], lHip: [0, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.12, 0, -0.04], rKnee: [0.22, 0, 0] },
+      f2: { x: 0.21, z: 0, yaw: -1.35, chest: [0.06, 0, 0], head: [0.12, 0.15, -0.04], lS: [-1.35, 0.2, 0.22], lE: [-1.85, 0, -0.25], rS: [-0.55, -0.25, -0.2], rE: [-0.95, 0, 0.35], lHip: [-0.14, 0, 0.04], lKnee: [0.25, 0, 0], rHip: [0, 0, -0.04], rKnee: [0.05, 0, 0] }
     },
     {
-      name: 'Pohled přes rameno', cat: 'solo',
-      desc: 'Lichotivý úhel zezadu s otočením hlavy ke kameře.',
-      steps: ['Postav se zády nebo bokem ke kameře.', 'Otoč pouze hlavu přes rameno k objektivu.', 'Rameno blíž ke kameře lehce spusť dolů.'],
-      tip: { h: '145 cm', d: '2,2 m', f: '2× (50 mm)', note: 'Vynikne linie zad, krku a outfit.' },
+      id: 'rom_tanec_zaklon',
+      name: 'Romantický záklon při tanci',
+      cat: 'romantika',
+      desc: 'Filmový moment jako z tance na ulici nebo při západu slunce.',
+      steps: [
+        'Chyťte se za ruku a druhou rukou ji bezpečně podepři v bedrech.',
+        'Partnerka přenese váhu na jednu nohu a lehce se zakloní.',
+        'Podívejte se na sebe s úsměvem.'
+      ],
+      tip: { h: '125 cm', d: '3 m', f: '1× (35 mm)', note: 'Nechte kolem sebe dost prostoru pro celou siluetu.' },
+      f1: { x: -0.22, z: 0, yaw: 1.15, chest: [0.12, 0, 0], head: [0.15, -0.2, 0], lS: [-1.1, 0.3, 0.35], lE: [-0.7, 0, -0.2], rS: [-0.95, -0.3, -0.2], rE: [-1.15, 0, 0.3], lHip: [0.25, 0, 0.06], lKnee: [0.15, 0, 0], rHip: [-0.35, 0, -0.06], rKnee: [0.45, 0, 0] },
+      f2: { x: 0.26, z: 0, yaw: -1.15, roll: -0.22, chest: [-0.25, 0, 0], head: [-0.15, 0.35, 0.12], lS: [-1.25, 0.2, 0.3], lE: [-1.6, 0, -0.3], rS: [-1.1, -0.3, -0.35], rE: [-0.7, 0, 0.2], lHip: [-0.45, 0, 0.15], lKnee: [0.85, 0, 0], rHip: [0.1, 0, -0.05], rKnee: [0.1, 0, 0] }
+    },
+    {
+      id: 'rom_polibek_tvar',
+      name: 'Polibek na tvář se smíchem',
+      cat: 'romantika',
+      desc: 'Bezprostřední a radostná fotka, která vždycky funguje.',
+      steps: [
+        'Nakloň se k partnerce a dej jí rychlý polibek na tvář nebo spánek.',
+        'Partnerka se dívá směrem ke kameře a přirozeně se směje.',
+        'Objímejte se volně kolem pasu nebo ramen.'
+      ],
+      tip: { h: '135 cm', d: '2,2 m', f: '1× / 2×', note: 'Foť více snímků za sebou, nejlepší je moment smíchu.' },
+      f1: { x: -0.21, z: 0, yaw: 1.1, chest: [0.05, 0, -0.08], head: [0.1, -0.25, -0.14], lS: [-0.55, 0.2, 0.25], lE: [-0.95, 0, -0.3], rS: [-0.75, -0.2, -0.22], rE: [-1.1, 0, 0.3], lHip: [0, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.12, 0, -0.04], rKnee: [0.22, 0, 0] },
+      f2: { x: 0.18, z: 0.05, yaw: -0.25, chest: [0, 0.1, 0.06], head: [-0.05, 0.15, 0.12], lS: [-0.4, 0.2, 0.25], lE: [-0.9, 0, -0.35], rS: [0.1, 0, -0.28], rE: [-0.4, 0, 0.3], lHip: [-0.15, 0, 0.06], lKnee: [0.3, 0, 0], rHip: [0.05, 0, -0.04], rKnee: [0.05, 0, 0] }
+    },
+    {
+      id: 'rom_vedeni_za_ruku',
+      name: 'Vedení za ruku (Follow me)',
+      cat: 'romantika',
+      desc: 'Oblíbený záběr z cest a procházek, kdy jde jeden o krok napřed.',
+      steps: [
+        'Partnerka jde o půl kroku napřed a ohlíží se přes rameno s úsměvem.',
+        'Držíte se pevně za ruce a jste v přirozeném kroku.',
+        'Druhou rukou si může upravit vlasy nebo držet kabelku.'
+      ],
+      tip: { h: '130 cm', d: '2,5 m', f: '1× (35 mm)', note: 'Skvělé v uličkách, na pláži nebo v parku.' },
+      f1: { x: -0.24, z: -0.12, yaw: 0.35, chest: [0, -0.2, 0], head: [-0.04, -0.35, 0], lS: [0.2, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.45, 0, -0.35], rE: [-0.4, 0, 0.2], lHip: [0.38, 0, 0.04], lKnee: [0.15, 0, 0], rHip: [-0.32, 0, -0.04], rKnee: [0.28, 0, 0] },
+      f2: { x: 0.22, z: 0.16, yaw: 0.55, chest: [0, 0.35, 0], head: [0, 0.75, 0.05], lS: [-0.35, 0, 0.35], lE: [-0.4, 0, -0.2], rS: [-2.1, 0, -0.35], rE: [-1.7, 0, 0.25], lHip: [-0.35, 0, 0.05], lKnee: [0.3, 0, 0], rHip: [0.42, 0, -0.05], rKnee: [0.15, 0, 0] }
+    },
+    {
+      id: 'rom_sed_u_sebe',
+      name: 'Blízko u sebe na schodech / lavičce',
+      cat: 'romantika',
+      desc: 'Uvolněný rande záběr v sedě, kdy se partnerka opírá o rameno.',
+      steps: [
+        'Sedněte si těsně vedle sebe na schody, zídku nebo lavičku.',
+        'Partnerka opře hlavu o tvé rameno a položí ruku na tvoje stehno nebo ruku.',
+        'Nohy natáhněte přirozeně šikmo ke spodnímu okraji fotky.'
+      ],
+      tip: { h: '95 cm (úroveň sedu)', d: '2,2 m', f: '1× (35 mm)', note: 'Foť z výšky očí sedící dvojice.' },
+      f1: { x: -0.22, z: 0, rootY: -0.32, yaw: 0.15, pelvis: [-0.12, 0, 0], chest: [0.08, -0.1, 0], head: [0.05, -0.2, 0.08], lS: [-0.4, 0, 0.2], lE: [-0.9, 0, -0.3], rS: [-0.55, 0, -0.35], rE: [-1.1, 0, 0.3], lHip: [-1.35, -0.15, 0.1], lKnee: [1.35, 0, 0], rHip: [-1.3, 0.15, -0.1], rKnee: [1.3, 0, 0] },
+      f2: { x: 0.20, z: 0.02, rootY: -0.32, yaw: -0.15, pelvis: [-0.12, 0, 0], chest: [0.08, 0.15, 0.12], head: [0.02, 0.22, 0.18], lS: [-0.5, 0.2, 0.3], lE: [-1.15, 0, -0.35], rS: [-0.4, 0, -0.2], rE: [-0.95, 0, 0.3], lHip: [-1.3, -0.15, 0.1], lKnee: [1.3, 0, 0], rHip: [-1.35, 0.15, -0.1], rKnee: [1.35, 0, 0] }
+    },
+    {
+      id: 'rom_objeti_koleno',
+      name: 'Párové objetí s pokrčeným kolenem',
+      cat: 'romantika',
+      desc: 'Hravá a velmi lichotivá póza celé postavy.',
+      steps: [
+        'Nakloňte se rameny k sobě a obejměte se kolem pasu.',
+        'Oba lehce pokrčte vnější nohu do strany.',
+        'Podívejte se na sebe nebo společně do objektivu.'
+      ],
+      tip: { h: '125 cm', d: '3 m', f: '1× (35 mm)', note: 'Držte telefon rovně ve výšce pasu.' },
+      f1: { x: -0.24, z: 0, yaw: 0.2, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.08], head: [0, -0.12, -0.08], lS: [0.1, 0, 0.35], lE: [-0.4, 0, -0.3], rS: [-0.4, 0, -0.65], rE: [-0.9, 0, 0.4], lHip: [-0.35, 0, 0.25], lKnee: [0.85, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.05, 0, 0] },
+      f2: { x: 0.24, z: 0, yaw: -0.2, pelvis: [0, 0, 0.06], chest: [0, 0.15, -0.08], head: [0, 0.12, 0.08], lS: [-0.4, 0, 0.65], lE: [-0.9, 0, -0.4], rS: [0.1, 0, -0.35], rE: [-0.4, 0, 0.3], lHip: [0.05, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.35, 0, -0.25], rKnee: [0.85, 0, 0] }
+    },
+    {
+      id: 'rom_prochazka_vedle_sebe',
+      name: 'Romantická chůze bok po boku',
+      cat: 'romantika',
+      desc: 'Přirozený pohyb ruku v ruce, při kterém se na sebe podíváte.',
+      steps: [
+        'Chyťte se za ruce a jděte pomalu vedle sebe směrem ke kameře.',
+        'Podívejte se na sebe a zasmějte se, jako byste si právě něco řekli.',
+        'Volné ruce nechte přirozeně podél těla.'
+      ],
+      tip: { h: '120 cm', d: '3,8 m', f: '1× (35 mm)', note: 'Použijte sériové snímání pro zachycení kroku.' },
+      f1: { x: -0.26, z: 0, yaw: 0.12, chest: [0, -0.18, 0], head: [0, -0.42, 0], lS: [0.22, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.22, 0, -0.38], rE: [-0.3, 0, 0.2], lHip: [0.4, 0, 0.04], lKnee: [0.14, 0, 0], rHip: [-0.34, 0, -0.04], rKnee: [0.28, 0, 0] },
+      f2: { x: 0.26, z: 0, yaw: -0.12, chest: [0, 0.18, 0], head: [0, 0.42, 0], lS: [-0.22, 0, 0.38], lE: [-0.3, 0, -0.2], rS: [0.22, 0, -0.18], rE: [-0.2, 0, 0], lHip: [-0.34, 0, 0.04], lKnee: [0.28, 0, 0], rHip: [0.4, 0, -0.04], rKnee: [0.14, 0, 0] }
+    },
+    {
+      id: 'rom_objimani_kolem_krku',
+      name: 'Objetí kolem krku a pasu',
+      cat: 'romantika',
+      desc: 'Blízký, vřelý portrét vhodný na rande nebo oslavu.',
+      steps: [
+        'Partnerka dá ruce kolem tvého krku, ty ji obejmeš kolem pasu.',
+        'Stojíte šikmo ke kameře, aby byly krásně vidět obě tváře.',
+        'Usmějte se na sebe nebo společně do objektivu.'
+      ],
+      tip: { h: '140 cm', d: '1,8 m', f: '2× (50 mm)', note: 'Ideální při teplém večerním světle.' },
+      f1: { x: -0.20, z: 0, yaw: 0.85, chest: [0.05, 0, 0], head: [-0.04, -0.2, 0.05], lS: [-0.65, 0.2, 0.25], lE: [-1.05, 0, -0.3], rS: [-0.85, -0.2, -0.25], rE: [-1.15, 0, 0.3], lHip: [0, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.14, 0, -0.04], rKnee: [0.24, 0, 0] },
+      f2: { x: 0.20, z: 0, yaw: -0.85, chest: [0.05, 0, 0], head: [0.04, 0.2, -0.05], lS: [-1.45, 0.25, 0.25], lE: [-1.65, 0, -0.35], rS: [-1.45, -0.25, -0.25], rE: [-1.65, 0, 0.35], lHip: [-0.14, 0, 0.04], lKnee: [0.24, 0, 0], rHip: [0, 0, -0.04], rKnee: [0.05, 0, 0] }
+    },
+    {
+      id: 'rom_pohled_na_sebe_vecer',
+      name: 'Večerní rande (pohled z očí do očí)',
+      cat: 'romantika',
+      desc: 'Jednoduchý, ale silný záběr ve dvou u zábradlí nebo v centru města.',
+      steps: [
+        'Postavte se naproti sobě na délku předloktí.',
+        'Držte se za obě ruce a podívejte se jeden druhému do očí.',
+        'Natočte ramena mírně ke kameře.'
+      ],
+      tip: { h: '135 cm', d: '2,2 m', f: '1× (35 mm)', note: 'Skvělé s rozmazanými světly města v pozadí.' },
+      f1: { x: -0.28, z: 0, yaw: 1.25, head: [0, -0.15, 0], lS: [-0.55, 0.1, 0.15], lE: [-0.65, 0, -0.1], rS: [-0.55, -0.1, -0.15], rE: [-0.65, 0, 0.1], lHip: [0.05, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.12, 0, -0.04], rKnee: [0.22, 0, 0] },
+      f2: { x: 0.28, z: 0, yaw: -1.25, head: [0, 0.15, 0], lS: [-0.55, 0.1, 0.15], lE: [-0.65, 0, -0.1], rS: [-0.55, -0.1, -0.15], rE: [-0.65, 0, 0.1], lHip: [-0.12, 0, 0.04], lKnee: [0.22, 0, 0], rHip: [0.05, 0, -0.04], rKnee: [0.05, 0, 0] }
+    },
+
+    /* --- ESTETICKÉ SÓLO & RANDE PORTRÉTY --- */
+    {
+      id: 'solo_kapsy_uhel',
+      name: 'Uvolněný postoj (ruce v kapsách)',
+      cat: 'solo',
+      desc: 'Přirozený postoj s váhou na zadní noze a lehkým natočením těla o 35°.',
+      steps: [
+        'Přenes váhu na zadní nohu a přední koleno lehce uvolni.',
+        'Zasuň ruce do kapes a palce nech venku.',
+        'Natoč tělo o 35° od kamery a podívej se s klidným výrazem do čočky.'
+      ],
+      tip: { h: '115 cm (hrudník)', d: '2,5 m', f: '1× (35 mm)', note: 'Foť mírně zespodu pro delší a sebevědomější siluetu.' },
+      f1: { yaw: 0.45, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.05], head: [0.04, -0.28, 0.04], lS: [0.1, 0, 0.25], lE: [-0.55, 0, -0.35], rS: [0.1, 0, -0.25], rE: [-0.55, 0, 0.35], lHip: [-0.18, 0, 0.08], lKnee: [0.35, 0, 0], rHip: [0.08, 0, -0.05], rKnee: [0.05, 0, 0] }
+    },
+    {
+      id: 'solo_ruka_vlasy',
+      name: 'Ruka ve vlasech (zlatá hodina)',
+      cat: 'solo',
+      desc: 'Vzdušný portrét s rukou zvednutou k vlasům a otevřeným loktem.',
+      steps: [
+        'Zvedni jednu ruku a jemně se dotkni vlasů u spánku.',
+        'Loket drž otevřený do strany, ať nezakrývá obličej.',
+        'Druhou ruku opři o bok nebo nech volně.'
+      ],
+      tip: { h: '150 cm (úroveň očí)', d: '1,8 m', f: '2× (50 mm)', note: 'Natoč tvář směrem k měkkému světlu.' },
+      f1: { yaw: -0.32, pelvis: [0, 0, 0.06], chest: [0, 0.14, -0.04], head: [-0.04, 0.28, -0.06], lS: [0.15, 0, 0.32], lE: [-0.4, 0, -0.45], rS: [-2.35, 0.2, -0.45], rE: [-1.85, 0, 0.3], lHip: [0.06, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.22, 0, -0.08], rKnee: [0.42, 0, 0] }
+    },
+    {
+      id: 'solo_pohled_rameno',
+      name: 'Pohled přes rameno',
+      cat: 'solo',
+      desc: 'Elegantní úhel zezadu, kdy otočíš hlavu přes rameno k objektivu.',
+      steps: [
+        'Postav se zády nebo bokem ke kameře.',
+        'Otoč pouze hlavu přes rameno k objektivu.',
+        'Rameno blíž ke kameře lehce spusť dolů.'
+      ],
+      tip: { h: '145 cm', d: '2,2 m', f: '2× (50 mm)', note: 'Skvělé pro vyniknutí linie krku a outfitu.' },
       f1: { yaw: 2.45, pelvis: [0, 0, 0.05], chest: [0, 0.35, -0.04], head: [0.04, 0.85, 0.05], lS: [0.1, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.2, 0, -0.28], rE: [-0.6, 0, 0.4], lHip: [-0.15, 0, 0.05], lKnee: [0.28, 0, 0], rHip: [0.05, 0, -0.04], rKnee: [0.04, 0, 0] }
     },
     {
-      name: 'Chůze směrem ke kameře', cat: 'pohyb',
-      desc: 'Krok vpřed okamžitě odbourá strnulost na fotce.',
-      steps: ['Odejdi o 4 kroky dál a vyraz klidným krokem vpřed.', 'Nech ruce přirozeně houpat podél těla.', 'Podívej se lehce do strany nebo přímo do čočky.'],
-      tip: { h: '120 cm', d: '4 m', f: '1× (35 mm)', note: 'Použij sekvenční snímání (Burst mode).' },
-      f1: { yaw: 0.18, pelvis: [0.05, -0.15, 0.04], chest: [-0.04, 0.18, -0.03], head: [0, -0.1, 0.02], lS: [-0.35, 0, 0.16], lE: [-0.25, 0, 0], rS: [0.42, 0, -0.16], rE: [-0.35, 0, 0], lHip: [0.48, 0, 0.04], lKnee: [0.15, 0, 0], rHip: [-0.42, 0, -0.04], rKnee: [0.35, 0, 0] }
+      id: 'solo_brada_stul',
+      name: 'U stolu v kavárně / na večeři',
+      cat: 'sed',
+      desc: 'Přirozená póza naproti přes stůl při rande nebo kávě.',
+      steps: [
+        'Opři jeden loket o stůl a dlaní jemně podepři tvář.',
+        'Druhou ruku polož volně na hranu stolu nebo ke skleničce.',
+        'Nakloň lehce hlavu a usměj se očima.'
+      ],
+      tip: { h: '115 cm (výška stolu)', d: '1,2 m', f: '1× (35 mm)', note: 'Ideální při teplém osvětlení restaurace nebo u okna.' },
+      f1: { rootY: -0.28, yaw: -0.18, pelvis: [-0.1, 0, 0], chest: [0.12, 0.15, -0.05], head: [-0.08, 0.18, -0.12], lS: [-0.45, 0, 0.25], lE: [-1.2, 0, -0.5], rS: [-1.15, -0.2, -0.18], rE: [-2.15, 0, 0.25], lHip: [-1.4, 0, 0.08], lKnee: [1.4, 0, 0], rHip: [-1.4, 0, -0.08], rKnee: [1.4, 0, 0] }
     },
     {
-      name: 'Opření o zábradlí / zeď', cat: 'solo',
-      desc: 'Ležérní opření bokem na vyhlídce nebo v ulici.',
-      steps: ['Opři se bokem o zábradlí a jednu ruku na něj polož.', 'Druhou ruku zvedni ke spánku nebo do kapsy.', 'Natoč ramena otevřeně ke kameře.'],
-      tip: { h: '135 cm', d: '2,5 m', f: '1× (35 mm)', note: 'Zahrň do záběru výhled v pozadí.' },
+      id: 'solo_opreni_zabradli',
+      name: 'Opření o zábradlí na vyhlídce',
+      cat: 'solo',
+      desc: 'Uvolněný postoj bokem k zábradlí s pohledem do dálky nebo ke kameře.',
+      steps: [
+        'Opři se bokem o zábradlí a jednu ruku na něj volně polož.',
+        'Druhou ruku zvedni ke spánku nebo do vlasů.',
+        'Natoč ramena otevřeně směrem k objektivu.'
+      ],
+      tip: { h: '135 cm', d: '2,5 m', f: '1× (35 mm)', note: 'Zahrň do záběru panorama v pozadí.' },
       f1: { yaw: -0.45, pelvis: [0, 0, 0.12], chest: [0, 0.22, -0.14], head: [0.05, 0.35, 0.06], lS: [0.2, 0, 0.55], lE: [-0.45, 0, -0.2], rS: [-2.1, 0, -0.35], rE: [-1.7, 0, 0.25], lHip: [0.05, 0, 0.1], lKnee: [0.08, 0, 0], rHip: [-0.35, 0, -0.12], rKnee: [0.65, 0, 0] }
     },
     {
-      name: 'Sed na schodech', cat: 'sed',
-      desc: 'Uvolněný sed s opřenými lokty o stehna.',
-      steps: ['Sedni si na schod a rozkroč mírně kolena.', 'Lokty opři o stehna a propleť prsty.', 'Předkloň se lehce k objektivu.'],
+      id: 'solo_chuze_mesto',
+      name: 'Klidný krok městem',
+      cat: 'pohyb',
+      desc: 'Přirozený pohyb vpřed, který okamžitě odbourá strnulost.',
+      steps: [
+        'Vyraz pomalým krokem směrem ke kameře.',
+        'Nech ruce přirozeně v pohybu nebo jednu zasuň do kapsy.',
+        'Podívej se na vteřinu mimo objektiv pro přirozený výraz.'
+      ],
+      tip: { h: '120 cm', d: '3,8 m', f: '1× (35 mm)', note: 'Použij sekvenční snímání (Burst mode).' },
+      f1: { yaw: 0.22, pelvis: [0.05, -0.15, 0.04], chest: [-0.04, 0.18, -0.03], head: [0, -0.25, 0.02], lS: [-0.35, 0, 0.16], lE: [-0.25, 0, 0], rS: [0.42, 0, -0.16], rE: [-0.35, 0, 0], lHip: [0.48, 0, 0.04], lKnee: [0.15, 0, 0], rHip: [-0.42, 0, -0.04], rKnee: [0.35, 0, 0] }
+    },
+    {
+      id: 'solo_sed_schody',
+      name: 'Ležérní sed na schodech',
+      cat: 'sed',
+      desc: 'Uvolněný pouliční portrét v sedě.',
+      steps: [
+        'Sedni si na schod a jednu nohu polož o stupeň níž než druhou.',
+        'Lokty opři o stehna a propleť volně prsty.',
+        'Předkloň se lehce k objektivu.'
+      ],
       tip: { h: '85 cm (nízko)', d: '2,2 m', f: '1× (35 mm)', note: 'Foť z úrovně sedící postavy, ne shora.' },
       f1: { rootY: -0.34, yaw: 0.22, pelvis: [-0.15, 0, 0], waist: [0.22, 0, 0], chest: [0.18, 0, 0], head: [-0.25, -0.15, 0.03], lS: [-0.65, 0.2, 0.22], lE: [-1.15, 0, -0.35], rS: [-0.65, -0.2, -0.22], rE: [-1.15, 0, 0.35], lHip: [-1.35, -0.25, 0.15], lKnee: [1.45, 0, 0], rHip: [-1.25, 0.25, -0.15], rKnee: [1.35, 0, 0] }
     },
     {
-      name: 'Brada v dlani u stolu', cat: 'sed',
-      desc: 'Ideální póza v kavárně, restauraci nebo autě.',
-      steps: ['Opři loket o stůl a dlaní jemně podepři tvář.', 'Druhou ruku polož volně před sebe.', 'Nakloň lehce hlavu a usměj se očima.'],
-      tip: { h: '115 cm (výška stolu)', d: '1,2 m', f: '1× (35 mm)', note: 'Skvělé při teplém večerním osvětlení.' },
-      f1: { rootY: -0.28, yaw: -0.18, pelvis: [-0.1, 0, 0], chest: [0.12, 0.15, -0.05], head: [-0.08, 0.18, -0.12], lS: [-0.45, 0, 0.25], lE: [-1.2, 0, -0.5], rS: [-1.15, -0.2, -0.18], rE: [-2.15, 0, 0.25], lHip: [-1.4, 0, 0.08], lKnee: [1.4, 0, 0], rHip: [-1.4, 0, -0.08], rKnee: [1.4, 0, 0] }
-    },
-    {
-      name: 'Pár: Objetí a pokrčené koleno', cat: 'par',
-      desc: 'Hravá párová póza z procházky městem.',
-      steps: ['Nakloňte se rameny k sobě a obejměte se kolem pasu.', 'Oba zvedněte vnější koleno do strany.', 'Volnou ruku nechte přirozeně od těla.'],
-      tip: { h: '125 cm', d: '3 m', f: '1× (35 mm)', note: 'Držte telefon rovně ve výšce pasu.' },
-      f1: { yaw: 0.22, pelvis: [0, 0, -0.06], chest: [0, -0.15, 0.08], head: [0, -0.12, -0.08], lS: [0.1, 0, 0.35], lE: [-0.4, 0, -0.3], rS: [-0.4, 0, -0.65], rE: [-0.9, 0, 0.4], lHip: [-0.35, 0, 0.25], lKnee: [0.85, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.05, 0, 0] },
-      f2: { yaw: -0.22, pelvis: [0, 0, 0.06], chest: [0, 0.15, -0.08], head: [0, 0.12, 0.08], lS: [-0.4, 0, 0.65], lE: [-0.9, 0, -0.4], rS: [0.1, 0, -0.35], rE: [-0.4, 0, 0.3], lHip: [0.05, 0, 0.05], lKnee: [0.05, 0, 0], rHip: [-0.35, 0, -0.25], rKnee: [0.85, 0, 0] }
-    },
-    {
-      name: 'Pár: Čelem k sobě v objetí', cat: 'par',
-      desc: 'Blízký romantický záběr s pohledem na sebe.',
-      steps: ['Postavte se těsně k sobě a obejměte se.', 'Položte ruce na ramena nebo kolem pasu.', 'Nakloňte hlavy jemně k sobě.'],
-      tip: { h: '135 cm', d: '2,2 m', f: '1× (35 mm)', note: 'Foť mírně z úhlu, ať jsou vidět oba profily.' },
-      f1: { yaw: 1.25, pelvis: [0, 0, 0], chest: [0.05, 0, 0], head: [-0.08, -0.25, 0.06], lS: [-0.85, 0.3, 0.2], lE: [-1.1, 0, -0.3], rS: [-0.75, -0.3, -0.2], rE: [-1.0, 0, 0.3], lHip: [0, 0, 0.05], lKnee: [0.06, 0, 0], rHip: [-0.15, 0, -0.05], rKnee: [0.25, 0, 0] },
-      f2: { yaw: -1.25, pelvis: [0, 0, 0], chest: [0.05, 0, 0], head: [0.06, 0.25, -0.06], lS: [-0.6, 0.2, 0.25], lE: [-0.9, 0, -0.35], rS: [-0.6, -0.2, -0.25], rE: [-0.9, 0, 0.35], lHip: [-0.15, 0, 0.05], lKnee: [0.25, 0, 0], rHip: [0, 0, -0.05], rKnee: [0.06, 0, 0] }
-    },
-    {
-      name: 'Pár: Za ruce v pohybu', cat: 'par',
-      desc: 'Spontánní momentka z cesty nebo dovolené.',
-      steps: ['Chyťte se za ruce a jděte vedle sebe.', 'Podívejte se na sebe a zasmějte se.', 'Volné ruce nechte přirozeně v pohybu.'],
-      tip: { h: '120 cm', d: '4 m', f: '1× (35 mm)', note: 'Foťte v sérii během chůze.' },
-      f1: { yaw: 0.15, chest: [0, -0.2, 0], head: [0, -0.45, 0], lS: [0.25, 0, 0.18], lE: [-0.2, 0, 0], rS: [-0.25, 0, -0.42], rE: [-0.35, 0, 0.2], lHip: [0.42, 0, 0.05], lKnee: [0.15, 0, 0], rHip: [-0.35, 0, -0.05], rKnee: [0.3, 0, 0] },
-      f2: { yaw: -0.15, chest: [0, 0.2, 0], head: [0, 0.45, 0], lS: [-0.25, 0, 0.42], lE: [-0.35, 0, -0.2], rS: [0.25, 0, -0.18], rE: [-0.2, 0, 0], lHip: [-0.35, 0, 0.05], lKnee: [0.3, 0, 0], rHip: [0.42, 0, -0.05], rKnee: [0.15, 0, 0] }
-    },
-    {
-      name: 'Selfie v zrcadle', cat: 'selfie',
-      desc: 'Stylová póza do výtahu, pokoje nebo kavárny.',
-      steps: ['Drž telefon u hrudníku, aby nezakrýval obličej.', 'Druhou ruku dej do kapsy nebo na lem trička.', 'Vysuň jeden bok mírně do strany.'],
-      tip: { h: '120 cm', d: '1,5 m', f: '1×', note: 'Zapni světlo z displeje pro jemný lesk.' },
+      id: 'solo_selfie_zrcadlo',
+      name: 'Estetické selfie v zrcadle',
+      cat: 'selfie',
+      desc: 'Čistá póza do zrcadla, aniž by telefon zakrýval obličej.',
+      steps: [
+        'Drž telefon u hrudníku nebo mírně bokem, ať je vidět celý obličej.',
+        'Druhou ruku dej do kapsy nebo na lem bundy.',
+        'Vysuň jeden bok mírně do strany a pokrč jedno koleno.'
+      ],
+      tip: { h: '120 cm', d: '1,5 m', f: '1×', note: 'Zapni teplé světlo z displeje pro jemný lesk.' },
       f1: { yaw: 0.2, pelvis: [0, 0, -0.08], chest: [0, -0.1, 0.05], head: [0.08, -0.12, 0.05], lS: [0.1, 0, 0.28], lE: [-0.5, 0, -0.35], rS: [-0.65, -0.25, -0.22], rE: [-1.85, 0, 0.25], lHip: [-0.2, 0, 0.06], lKnee: [0.38, 0, 0], rHip: [0.05, 0, -0.05], rKnee: [0.04, 0, 0] }
-    },
-    {
-      name: 'Radostný výskok', cat: 'pohyb',
-      desc: 'Maximum energie a radosti do jednoho záběru.',
-      steps: ['Pokrč kolena a odraz se vzhůru.', 'Zvedni ruce nad hlavu do tvaru V.', 'Usmívej se už před odrazem.'],
-      tip: { h: '80 cm (zespodu)', d: '4 m', f: '0.5× / 1×', note: 'Nižší úhel dodá výšce skoku drama.' },
-      f1: { rootY: 0.16, yaw: 0.1, chest: [-0.08, 0, 0], head: [-0.12, 0, 0], lS: [-2.6, 0, 0.35], lE: [-0.25, 0, 0], rS: [-2.6, 0, -0.35], rE: [-0.25, 0, 0], lHip: [-0.45, 0, 0.18], lKnee: [1.1, 0, 0], rHip: [-0.45, 0, -0.18], rKnee: [1.1, 0, 0] }
-    },
-    {
-      name: 'Ruce na čepici / brýlích', cat: 'solo',
-      desc: 'Skvělá póza se slunečními nebo lyžařskými brýlemi.',
-      steps: ['Zvedni obě ruce k hlavě nebo brýlím.', 'Lokty otevři do stran a narovnej záda.', 'Podívej se mírně bokem do slunce.'],
-      tip: { h: '140 cm', d: '2 m', f: '1× (35 mm)', note: 'Vynikne na modrém nebi nebo horách.' },
-      f1: { yaw: -0.22, chest: [-0.05, 0.12, 0], head: [-0.06, 0.18, 0.04], lS: [-2.2, 0.2, 0.55], lE: [-1.95, 0, -0.25], rS: [-2.2, -0.2, -0.55], rE: [-1.95, 0, 0.25], lHip: [0.05, 0, 0.04], lKnee: [0.05, 0, 0], rHip: [-0.18, 0, -0.06], rKnee: [0.32, 0, 0] }
     }
   ];
 
-  const VARIATIONS = [
-    { tag: 'Zlatá hodina', yawMod: 0.22, headMod: -0.18, armLift: -0.15, kneeMod: 0.1 },
-    { tag: 'Ve městě', yawMod: -0.25, headMod: 0.2, armLift: 0.12, kneeMod: -0.05 },
-    { tag: 'Profilový úhel', yawMod: 0.65, headMod: -0.35, armLift: -0.1, kneeMod: 0.15 },
-    { tag: 'Uvolněný krok', yawMod: -0.12, headMod: 0.12, armLift: 0.2, kneeMod: 0.22 },
-    { tag: 'Večerní světla', yawMod: 0.32, headMod: -0.25, armLift: -0.2, kneeMod: 0.08 },
-    { tag: 'Na vyhlídce', yawMod: -0.45, headMod: 0.3, armLift: -0.12, kneeMod: 0.12 },
-    { tag: 'Editorial look', yawMod: 0.48, headMod: -0.4, armLift: 0.15, kneeMod: 0.18 },
-    { tag: 'Momentka', yawMod: -0.32, headMod: 0.28, armLift: -0.18, kneeMod: 0.05 }
-  ];
-
-  function cloneAndVary(figSrc, v, mirror = false) {
-    const f = JSON.parse(JSON.stringify(figSrc));
-    const m = mirror ? -1 : 1;
-    f.yaw = ((f.yaw || 0) + v.yawMod) * m;
-    if (f.head) f.head[1] = ((f.head[1] || 0) + v.headMod) * m;
-    if (f.lS) f.lS[0] = (f.lS[0] || 0) + v.armLift;
-    if (f.lKnee) f.lKnee[0] = Math.max(0, (f.lKnee[0] || 0) + v.kneeMod);
-    return f;
-  }
-
-  const POSES = [];
-  let idx = 1;
-  VARIATIONS.forEach((v, vi) => {
-    BASE_ARCHETYPES.forEach((base, bi) => {
-      const id = `pose_${idx++}`;
-      const isOrig = vi === 0;
-      POSES.push({
-        id,
-        name: isOrig ? base.name : `${base.name.split(' (')[0]} · ${v.tag}`,
-        cat: base.cat,
-        desc: base.desc,
-        steps: base.steps,
-        tip: base.tip,
-        f1: isOrig ? base.f1 : cloneAndVary(base.f1, v, vi % 2 === 1),
-        f2: base.f2 ? (isOrig ? base.f2 : cloneAndVary(base.f2, v, vi % 2 === 1)) : null
-      });
-    });
-  });
-
   /* ============================================================================
-     3. OFF-SCREEN WEBGL THUMBNAIL GENERATOR FOR ALL 104 SCULPTED 3D MODELS
+     3. OFF-SCREEN WEBGL THUMBNAIL GENERATOR FOR SCULPTED 3D MODELS
      ============================================================================ */
   const thumbCache = {};
   let thumbRenderer, thumbScene, thumbCam, thumbFig1, thumbFig2;
@@ -1002,12 +1098,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     if (pose.f2) {
       thumbFig2.root.visible = true;
-      applyPoseToFigure(thumbFig1, pose.f1, -0.28);
-      applyPoseToFigure(thumbFig2, pose.f2, 0.28);
-      thumbCam.position.z = 3.55;
+      applyPoseToFigure(thumbFig1, pose.f1, -0.24, 0);
+      applyPoseToFigure(thumbFig2, pose.f2, 0.24, 0);
+      thumbCam.position.z = 3.45;
     } else {
       thumbFig2.root.visible = false;
-      applyPoseToFigure(thumbFig1, pose.f1, 0);
+      applyPoseToFigure(thumbFig1, pose.f1, 0, 0);
       thumbCam.position.z = 3.05;
     }
     thumbRenderer.render(thumbScene, thumbCam);
@@ -1078,12 +1174,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     if (p.f2) {
       cam3d.f2.root.visible = true;
-      applyPoseToFigure(cam3d.f1, p.f1, -0.28);
-      applyPoseToFigure(cam3d.f2, p.f2, 0.28);
-      cam3d.camera.position.z = 3.55;
+      applyPoseToFigure(cam3d.f1, p.f1, -0.24, 0);
+      applyPoseToFigure(cam3d.f2, p.f2, 0.24, 0);
+      cam3d.camera.position.z = 3.45;
     } else {
       cam3d.f2.root.visible = false;
-      applyPoseToFigure(cam3d.f1, p.f1, 0);
+      applyPoseToFigure(cam3d.f1, p.f1, 0, 0);
       cam3d.camera.position.z = 3.05;
     }
 
@@ -1123,12 +1219,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     if (pose.f2) {
       det3d.f2.root.visible = true;
-      applyPoseToFigure(det3d.f1, pose.f1, -0.28);
-      applyPoseToFigure(det3d.f2, pose.f2, 0.28);
-      det3d.camera.position.z = 3.45;
+      applyPoseToFigure(det3d.f1, pose.f1, -0.24, 0);
+      applyPoseToFigure(det3d.f2, pose.f2, 0.24, 0);
+      det3d.camera.position.z = 3.4;
     } else {
       det3d.f2.root.visible = false;
-      applyPoseToFigure(det3d.f1, pose.f1, 0);
+      applyPoseToFigure(det3d.f1, pose.f1, 0, 0);
       det3d.camera.position.z = 2.95;
     }
     det3d.rig.rotation.y = rotDeg * Math.PI / 180;
@@ -1158,12 +1254,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     name: localStorage.getItem('prima.name') || 'Martin',
     feel: 'Miluju to',
     hard: ['Ruce'],
-    moment: 'all',
     photog: 'Partner',
-    cat: 'all',
+    cat: 'romantika',
     search: '',
-    limit: 24,
-    curPose: 'pose_1',
+    curPose: 'rom_objeti_zezadu',
     guideMode: 'sculpt',
     mirror: false,
     opacity: 0.82,
@@ -1175,7 +1269,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     hudStep: 0,
     detRot: 18,
     openPoseId: null,
-    favs: JSON.parse(localStorage.getItem('prima.favs') || '["pose_1","pose_2","pose_8"]'),
+    favs: JSON.parse(localStorage.getItem('prima.favs') || '["rom_objeti_zezadu","rom_celo_na_celo","rom_tanec_zaklon"]'),
     feed: JSON.parse(localStorage.getItem('prima.feed') || '[]'),
     gx: 0, gy: 0, gscale: 1, gRotY: 0,
     rawShot: null,
@@ -1202,12 +1296,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
   /* Render Ideas Tab */
   function renderIdeas() {
-    const heroPose = POSES[0];
+    const heroPose = byId('rom_objeti_zezadu');
     $('#dailyHero').innerHTML = `
       <div class="hero-banner">
         <div class="mannequin-box"><img src="${getPoseThumb(heroPose)}" alt="${heroPose.name}"></div>
         <div>
-          <span style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">3D Socha dne</span>
+          <span style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Tip na rande ve dvou</span>
           <h2 style="font-size:23px;margin:2px 0 4px">${heroPose.name}</h2>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">${heroPose.desc}</p>
           <button class="btn-primary" style="padding:9px 15px;font-size:13px;width:auto" data-try="${heroPose.id}">Otevřít v 3D kameře →</button>
@@ -1216,11 +1310,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     `;
 
     const cats = [
+      ['romantika', '❤️ Romantika & Pár'],
       ['all', `Vše (${POSES.length})`],
-      ['solo', 'Sólo'],
-      ['par', 'Pár'],
+      ['solo', 'Sólo portrét'],
+      ['sed', 'U stolu / Vsedě'],
       ['pohyb', 'V pohybu'],
-      ['sed', 'Vsedě'],
       ['selfie', 'Selfie']
     ];
     $('#catChips').innerHTML = cats.map(c => `<button class="chip ${state.cat===c[0]?'active':''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
@@ -1232,8 +1326,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       return catOk && qOk;
     });
 
-    const visible = filtered.slice(0, state.limit);
-    $('#poseGrid').innerHTML = visible.map(p => {
+    $('#poseGrid').innerHTML = filtered.map(p => {
       const isFav = state.favs.includes(p.id);
       return `
         <article class="pose-card">
@@ -1241,7 +1334,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             <div class="pose-art"><img src="${getPoseThumb(p)}" alt="${p.name}" loading="lazy"></div>
             <div class="pose-meta">
               <h3>${p.name}</h3>
-              <span>${p.cat === 'par' ? 'Pár' : 'Sólo'} · ${p.tip.f}</span>
+              <span>${p.f2 ? 'Pár (3D)' : 'Sólo (3D)'} · ${p.tip.f}</span>
             </div>
           </button>
           <button class="fav-btn ${isFav?'on':''}" data-fav="${p.id}">${isFav?'♥':'♡'}</button>
@@ -1249,9 +1342,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       `;
     }).join('');
 
-    $('#loadMoreWrap').innerHTML = visible.length < filtered.length
-      ? `<button class="btn-sec" id="btnLoadMore">Načíst další 3D pózy (${visible.length} z ${filtered.length})</button>`
-      : `<span style="font-size:12px;color:var(--muted)">Zobrazeno všech ${filtered.length} vymodelovaných 3D póz</span>`;
+    $('#loadMoreWrap').innerHTML = `<span style="font-size:12px;color:var(--muted)">Zobrazeno ${filtered.length} pečlivě vybraných 3D póz</span>`;
   }
 
   /* Pose Detail Sheet */
@@ -1260,7 +1351,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     state.openPoseId = id;
     state.detRot = 18;
     $('#detRot').value = 18;
-    $('#detTags').textContent = `${p.cat === 'par' ? 'PÁR' : 'SÓLO'} · ${p.tip.f}`;
+    $('#detTags').textContent = `${p.f2 ? 'ROMANTIKA & PÁR' : 'SÓLO'} · ${p.tip.f}`;
     $('#detTitle').textContent = p.name;
     $('#detDesc').textContent = p.desc;
     $('#detSteps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
@@ -1290,7 +1381,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   })();
 
   /* Live Camera & Studio */
-  let mediaStream = null, facingMode = 'environment', uploadedSpotImg = null, autoInterval = null, scoreVal = 44;
+  let mediaStream = null, facingMode = 'environment', uploadedSpotImg = null, autoInterval = null, scoreVal = 46;
 
   async function startCamera() {
     if (uploadedSpotImg) return;
@@ -1339,14 +1430,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       $('#vfWrap').style.setProperty('--ring-color', state.ringColor);
     }
 
-    $('#poseStrip').innerHTML = POSES.slice(0, 24).map(item => `
+    $('#poseStrip').innerHTML = POSES.map(item => `
       <button class="strip-item ${item.id === state.curPose ? 'active' : ''}" data-pick="${item.id}" title="${item.name}">
         <img src="${getPoseThumb(item)}" alt="${item.name}">
       </button>
     `).join('');
   }
 
-  /* Drag, Pinch & Rotate 3D Model in Viewfinder */
+  /* Drag & Pinch 3D Model in Viewfinder */
   (function initGuideGestures() {
     const layer = $('#guideLayer');
     let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
@@ -1391,9 +1482,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     $('#scoreVal').textContent = scoreVal;
     const ring = $('#scoreRing');
     ring.style.strokeDashoffset = (144.5 * (1 - scoreVal / 100)).toFixed(1);
-    if (scoreVal >= 88) { ring.style.stroke = '#22C55E'; $('#coachText').textContent = 'Perfektní — nehýbej se!'; }
-    else if (scoreVal >= 68) { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Skvělé, ještě lehce uprav ramena'; }
-    else { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Zarovnej postavu s 3D modelem'; }
+    if (scoreVal >= 88) { ring.style.stroke = '#22C55E'; $('#coachText').textContent = 'Perfektní — nehýbejte se!'; }
+    else if (scoreVal >= 68) { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Skvělé, ještě lehce k sobě'; }
+    else { ring.style.stroke = '#F59E0B'; $('#coachText').textContent = 'Zarovnej postavy s 3D modelem'; }
   }
 
   function toggleAutoShutter() {
@@ -1402,8 +1493,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     $('#autoIco').style.background = state.autoShutter ? 'var(--green)' : 'var(--surface)';
     $('#autoIco').style.color = state.autoShutter ? '#fff' : 'inherit';
     if (state.autoShutter) {
-      toast('Auto spoušť aktivní – srovnej se s 3D modelem');
-      setScoreUI(46);
+      toast('Auto spoušť aktivní – srovnejte se s 3D modelem');
+      setScoreUI(48);
       let hold = 0;
       autoInterval = setInterval(() => {
         if (scoreVal < 93) setScoreUI(scoreVal + Math.random() * 8 - 1);
@@ -1517,15 +1608,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       b.innerHTML = `
         <div style="text-align:center;margin:auto 0">
           <div style="width:160px;height:210px;margin:0 auto 18px;background:radial-gradient(circle,#FFF,#E8DFCE);border-radius:999px 999px 24px 24px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
-            <img src="${getPoseThumb(POSES[1])}" style="height:88%" alt="3D Socha">
+            <img src="${getPoseThumb(POSES[0])}" style="height:88%" alt="3D Socha">
           </div>
-          <h1 class="ob-title">Už nikdy <em>strnulý</em> na fotkách.</h1>
-          <p class="ob-sub">104 vymodelovaných 3D póz přímo v živém hledáčku kamery.</p>
+          <h1 class="ob-title">Přirozené fotky <em>ve dvou</em> i sólo.</h1>
+          <p class="ob-sub">Vymodelované 3D pózy přímo v živém hledáčku kamery.</p>
         </div>
         <button class="btn-primary" id="obNext">Začít →</button>
       `;
     } else if (obStep === 1) {
-      const opts = [['😬','Nervózní','Nikdy nevím, co dělat'],['🗿','Strnulý','Pořád stejná póza'],['🙂','Ujde to','Chci přirozenější fotky'],['🤩','Miluju to','Dej mi 100+ nápadů']];
+      const opts = [['😬','Nervózní','Nikdy nevím, co dělat'],['🗿','Strnulý','Pořád stejná póza'],['🙂','Ujde to','Chci přirozenější fotky'],['🤩','Miluju to','Dej mi nápady na rande']];
       b.innerHTML = `
         <div><h1 class="ob-title">Jak se cítíš při <em>focení</em>?</h1><p class="ob-sub">Jedno klepnutí. Upřímně.</p>
         <div class="feel-grid">${opts.map(o => `<button class="feel-card ${state.feel===o[1]?'active':''}" data-feel="${o[1]}"><div class="feel-emoji">${o[0]}</div><b>${o[1]}</b><span>${o[2]}</span></button>`).join('')}</div></div>
@@ -1539,7 +1630,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <button class="btn-primary" id="obNext">Pokračovat →</button>
       `;
     } else if (obStep === 3) {
-      const who = [['🤳','Já sám'],['🥰','Partner'],['🧑‍🤝‍🧑','Kamarád'],['📱','Stativ']];
+      const who = [['🥰','Partner'],['🤳','Já sám'],['🧑‍🤝‍🧑','Kamarád'],['📱','Stativ']];
       b.innerHTML = `
         <div><h1 class="ob-title">Kdo tě obvykle <em>fotí</em>?</h1><p class="ob-sub">Přizpůsobíme tomu tipy pro kameru.</p>
         <div class="polaroids">${who.map(w => `<button class="polaroid ${state.photog===w[1]?'active':''}" data-who="${w[1]}"><div class="pol-box">${w[0]}</div><b>${w[1]}</b></button>`).join('')}</div></div>
@@ -1550,7 +1641,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div><h1 class="ob-title">Jak ti máme <em>říkat</em>?</h1>
         <input type="text" class="name-input" id="obNameInp" value="${state.name}" placeholder="Tvé jméno">
         <div class="plan-grid">
-          <div class="plan-tile">🗿<small>3D Modely</small><b>${POSES.length} póz</b></div>
+          <div class="plan-tile">❤️<small>Téma</small><b>Romantika & Pár</b></div>
           <div class="plan-tile">📸<small>Fotograf</small><b>${state.photog}</b></div>
           <div class="plan-tile">🎯<small>Zaměření</small><b>${state.hard[0] || 'Přirozenost'}</b></div>
           <div class="plan-tile">✨<small>Režim</small><b>3D Socha + AR</b></div>
@@ -1577,8 +1668,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     if (!t) return;
 
     if (t.dataset.tab) switchTab(t.dataset.tab);
-    else if (t.dataset.cat) { state.cat = t.dataset.cat; state.limit = 24; renderIdeas(); }
-    else if (t.id === 'btnLoadMore') { state.limit += 24; renderIdeas(); }
+    else if (t.dataset.cat) { state.cat = t.dataset.cat; renderIdeas(); }
     else if (t.dataset.open) openDetail(t.dataset.open);
     else if (t.dataset.fav) {
       const id = t.dataset.fav;
@@ -1627,7 +1717,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
   });
 
-  $('#searchInp').addEventListener('input', e => { state.search = e.target.value; state.limit = 24; renderIdeas(); });
+  $('#searchInp').addEventListener('input', e => { state.search = e.target.value; renderIdeas(); });
   $('#btnOpenOb').addEventListener('click', openOnboarding);
   $('#btnCloseDetail').addEventListener('click', () => $('#detailModal').hidden = true);
   $('#detRot').addEventListener('input', e => {
