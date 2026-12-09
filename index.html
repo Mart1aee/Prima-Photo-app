@@ -700,7 +700,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     return o;
   }
 
-  /* 24 Rich Poses Across All Categories & Photo Moments */
+  /* 16 Rich Poses Across All Categories & Photo Moments */
   const POSES = [
     { id:'kapsy', name:'Ruce v kapsách', cat:'solo', moment:'city', desc:'Uvolněný postoj, který sluší každému.',
       steps:['Přenes váhu na zadní nohu, přední lehce pokrč.','Zasuň ruce do kapes a palce nech venku.','Bradu mírně skloň a podívej se lehce mimo objektiv.'],
@@ -818,7 +818,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     photog: 'Partner',
     cat: 'all',
     curPose: 'kapsy',
-    guideMode: 'ghost', // ghost | outline | off
+    guideMode: 'ghost',
     mirror: false,
     opacity: 0.75,
     zoom: 1,
@@ -831,9 +831,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     openPoseId: null,
     favs: JSON.parse(localStorage.getItem('prima.favs') || '["kapsy","vlasy","koleno2"]'),
     feed: JSON.parse(localStorage.getItem('prima.feed') || '[]'),
-    // Guide drag & scale
     gx: 0, gy: 0, gscale: 1,
-    // Look editor
     rawShot: null,
     activeLook: 'golden',
     lookCat: 'All',
@@ -959,7 +957,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
   /* ---------- Real Live Camera & Studio ---------- */
   let mediaStream = null;
-  let facingMode = 'environment'; // 'environment' or 'user'
+  let facingMode = 'environment';
   let uploadedSpotImg = null;
   let autoInterval = null;
   let scoreVal = 42;
@@ -1385,7 +1383,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
     else if (t.dataset.lcat) { state.lookCat = t.dataset.lcat; renderLookEditor(); }
     else if (t.dataset.lookid) { state.activeLook = t.dataset.lookid; renderLookEditor(); }
-    // Onboarding clicks
     else if (t.dataset.feel) { state.feel = t.dataset.feel; renderOnboarding(); }
     else if (t.dataset.hard) {
       const h = t.dataset.hard;
